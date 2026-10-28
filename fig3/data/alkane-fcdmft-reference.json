@@ -1,0 +1,293 @@
+{
+ "description": "Frequency-form dRPA references (fcdmft.rpa.mol.rpa, Legendre imaginary-frequency grid) for the BUG-RPA alkane ladder: all-trans C_nH_2n+2, cc-pVDZ, DF-RHF with cc-pVDZ-JKFIT, all electrons correlated, same geometries as the BUG runs. BUG energies at tau=1e-4 (relative). error = E_BUG - E_ref. rhf_difference = RHF of the reference run minus RHF of the BUG run (null where the BUG receipt has no RHF energy). e_bug is null for C80-C100: their BUG receipts were purged from Bouchet scratch. C110-C130 BUG energies are from the accepted host-backed runs;",
+ "driver": "pytc-working-docs: scripts/proj-low-scaling-ccsd/alkane_ref/alkane_fcdmft_ref.py",
+ "cluster": "Grace pi_zhu, 2026-10-06",
+ "rows": [
+  {
+   "carbons": 5,
+   "nocc": 21,
+   "nvir": 109,
+   "naux": 626,
+   "e_ref_ha": -0.9025248623626688,
+   "ref_grid_points": 80,
+   "e_ref_by_grid_ha": {
+    "40": -0.9025248624486293,
+    "80": -0.9025248623626688
+   },
+   "e_bug_ha": -0.9025247288013349,
+   "bug_rank": 565,
+   "error_ha": 1.335613338815378e-07,
+   "relative_error": 1.4798632087751592e-07,
+   "rhf_difference_ha": 2.2737367544323206e-13
+  },
+  {
+   "carbons": 10,
+   "nocc": 41,
+   "nvir": 209,
+   "naux": 1206,
+   "e_ref_ha": -1.7672302173938548,
+   "ref_grid_points": 80,
+   "e_ref_by_grid_ha": {
+    "40": -1.767230217572381,
+    "80": -1.7672302173938548
+   },
+   "e_bug_ha": -1.7672299489272083,
+   "bug_rank": 1132,
+   "error_ha": 2.6846664646917873e-07,
+   "relative_error": 1.5191379358886706e-07,
+   "rhf_difference_ha": 1.0231815394945443e-12
+  },
+  {
+   "carbons": 15,
+   "nocc": 61,
+   "nvir": 309,
+   "naux": 1786,
+   "e_ref_ha": -2.6321582916159008,
+   "ref_grid_points": 80,
+   "e_ref_by_grid_ha": {
+    "40": -2.6321582918680195,
+    "80": -2.6321582916159008
+   },
+   "e_bug_ha": -2.6321578862193205,
+   "bug_rank": 1697,
+   "error_ha": 4.053965803052506e-07,
+   "relative_error": 1.5401679359350943e-07,
+   "rhf_difference_ha": -2.2737367544323206e-13
+  },
+  {
+   "carbons": 20,
+   "nocc": 81,
+   "nvir": 409,
+   "naux": 2366,
+   "e_ref_ha": -3.496817921171848,
+   "ref_grid_points": 80,
+   "e_ref_by_grid_ha": {
+    "40": -3.4968179214866897,
+    "80": -3.496817921171848
+   },
+   "e_bug_ha": -3.4968173842525805,
+   "bug_rank": 2265,
+   "error_ha": 5.36919267712932e-07,
+   "relative_error": 1.535451029526297e-07,
+   "rhf_difference_ha": 1.8189894035458565e-12
+  },
+  {
+   "carbons": 25,
+   "nocc": 101,
+   "nvir": 509,
+   "naux": 2946,
+   "e_ref_ha": -4.361745748496595,
+   "ref_grid_points": 80,
+   "e_ref_by_grid_ha": {
+    "40": -4.3617457488680005,
+    "80": -4.361745748496595
+   },
+   "e_bug_ha": -4.3617450800704916,
+   "bug_rank": 2832,
+   "error_ha": 6.684261038003569e-07,
+   "relative_error": 1.5324737899515343e-07,
+   "rhf_difference_ha": 9.094947017729282e-13
+  },
+  {
+   "carbons": 30,
+   "nocc": 121,
+   "nvir": 609,
+   "naux": 3526,
+   "e_ref_ha": -5.226405545345871,
+   "ref_grid_points": 80,
+   "e_ref_by_grid_ha": {
+    "40": -5.226405545761451,
+    "80": -5.226405545345871
+   },
+   "e_bug_ha": -5.226404741766748,
+   "bug_rank": 3398,
+   "error_ha": 8.035791232430256e-07,
+   "relative_error": 1.5375368717006952e-07,
+   "rhf_difference_ha": 1.3642420526593924e-12
+  },
+  {
+   "carbons": 35,
+   "nocc": 141,
+   "nvir": 709,
+   "naux": 4106,
+   "e_ref_ha": -6.091333437985385,
+   "ref_grid_points": 80,
+   "e_ref_by_grid_ha": {
+    "40": -6.09133343859826,
+    "80": -6.091333437985385
+   },
+   "e_bug_ha": -6.091332496843997,
+   "bug_rank": 3963,
+   "error_ha": 9.411413888216202e-07,
+   "relative_error": 1.5450498620756645e-07,
+   "rhf_difference_ha": -9.094947017729282e-13
+  },
+  {
+   "carbons": 40,
+   "nocc": 161,
+   "nvir": 809,
+   "naux": 4686,
+   "e_ref_ha": -6.955993255203846,
+   "ref_grid_points": 80,
+   "e_ref_by_grid_ha": {
+    "40": -6.955993255869348,
+    "80": -6.955993255203846
+   },
+   "e_bug_ha": -6.9559921933119675,
+   "bug_rank": 4535,
+   "error_ha": 1.0618918784288667e-06,
+   "relative_error": 1.526585549280766e-07,
+   "rhf_difference_ha": -7.275957614183426e-12
+  },
+  {
+   "carbons": 50,
+   "nocc": 201,
+   "nvir": 1009,
+   "naux": 5846,
+   "e_ref_ha": -8.685580973864674,
+   "ref_grid_points": 80,
+   "e_ref_by_grid_ha": {
+    "40": -8.685580974664033,
+    "80": -8.685580973864674
+   },
+   "e_bug_ha": -8.685579629974775,
+   "bug_rank": 5661,
+   "error_ha": 1.3438898989193149e-06,
+   "relative_error": 1.5472654079941726e-07,
+   "rhf_difference_ha": -9.094947017729282e-13
+  },
+  {
+   "carbons": 60,
+   "nocc": 241,
+   "nvir": 1209,
+   "naux": 7006,
+   "e_ref_ha": -10.415168694515959,
+   "ref_grid_points": 80,
+   "e_ref_by_grid_ha": {
+    "40": -10.415168695436389,
+    "80": -10.415168694515959
+   },
+   "e_bug_ha": -10.415167080744434,
+   "bug_rank": 6794,
+   "error_ha": 1.6137715252995122e-06,
+   "relative_error": 1.5494434825133782e-07,
+   "rhf_difference_ha": -1.546140993013978e-11
+  },
+  {
+   "carbons": 70,
+   "nocc": 281,
+   "nvir": 1409,
+   "naux": 8166,
+   "e_ref_ha": -12.144756415301142,
+   "ref_grid_points": 80,
+   "e_ref_by_grid_ha": {
+    "40": -12.144756416349356,
+    "80": -12.144756415301142
+   },
+   "e_bug_ha": -12.144754520848027,
+   "bug_rank": 7921,
+   "error_ha": 1.8944531152698119e-06,
+   "relative_error": 1.559893875584854e-07,
+   "rhf_difference_ha": null
+  },
+  {
+   "carbons": 80,
+   "nocc": 321,
+   "nvir": 1609,
+   "naux": 9326,
+   "e_ref_ha": -13.87434414256713,
+   "ref_grid_points": 80,
+   "e_ref_by_grid_ha": {
+    "40": -13.874344143700085,
+    "80": -13.87434414256713
+   },
+   "e_bug_ha": null,
+   "bug_rank": null,
+   "error_ha": null,
+   "relative_error": null,
+   "rhf_difference_ha": null
+  },
+  {
+   "carbons": 90,
+   "nocc": 361,
+   "nvir": 1809,
+   "naux": 10486,
+   "e_ref_ha": -15.603931862685789,
+   "ref_grid_points": 80,
+   "e_ref_by_grid_ha": {
+    "40": -15.603931863934985,
+    "80": -15.603931862685789
+   },
+   "e_bug_ha": null,
+   "bug_rank": null,
+   "error_ha": null,
+   "relative_error": null,
+   "rhf_difference_ha": null
+  },
+  {
+   "carbons": 100,
+   "nocc": 401,
+   "nvir": 2009,
+   "naux": 11646,
+   "e_ref_ha": -17.333519574764292,
+   "ref_grid_points": 80,
+   "e_ref_by_grid_ha": {
+    "40": -17.333519576090602,
+    "80": -17.333519574764292
+   },
+   "e_bug_ha": null,
+   "bug_rank": null,
+   "error_ha": null,
+   "relative_error": null,
+   "rhf_difference_ha": null
+  },
+  {
+   "carbons": 110,
+   "nocc": 441,
+   "nvir": 2209,
+   "naux": 12806,
+   "e_ref_ha": -19.063107297640336,
+   "ref_grid_points": 40,
+   "e_ref_by_grid_ha": {
+    "40": -19.063107297640336
+   },
+   "e_bug_ha": -19.063104330405963,
+   "bug_rank": 12451,
+   "error_ha": 2.9672343728748274e-06,
+   "relative_error": 1.5565323777210847e-07,
+   "rhf_difference_ha": null
+  },
+  {
+   "carbons": 120,
+   "nocc": 481,
+   "nvir": 2409,
+   "naux": 13966,
+   "e_ref_ha": -20.792695016742478,
+   "ref_grid_points": 40,
+   "e_ref_by_grid_ha": {
+    "40": -20.792695016742478
+   },
+   "e_bug_ha": -20.792691767687053,
+   "bug_rank": 13577,
+   "error_ha": 3.2490554247033288e-06,
+   "relative_error": 1.5625946622538146e-07,
+   "rhf_difference_ha": null
+  },
+  {
+   "carbons": 130,
+   "nocc": 521,
+   "nvir": 2609,
+   "naux": 15126,
+   "e_ref_ha": -22.522282735568492,
+   "ref_grid_points": 40,
+   "e_ref_by_grid_ha": {
+    "40": -22.522282735568492
+   },
+   "e_bug_ha": -22.522279268510054,
+   "bug_rank": 14732,
+   "error_ha": 3.467058437678361e-06,
+   "relative_error": 1.539390335511143e-07,
+   "rhf_difference_ha": null
+  }
+ ]
+}

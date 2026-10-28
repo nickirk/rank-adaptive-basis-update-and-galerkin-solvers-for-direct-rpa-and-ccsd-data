@@ -1,0 +1,984 @@
+{
+ "description": "Gamma-point BUG-dRPA truncation scans, CO atop on Cu(111), four-layer NxN slabs (N=2,3,4; 1/N^2 ML), Ye's MCAO-cc-pVDZ basis + GTH-PBE-q19 pseudopotential, GDF, Fermi-smeared PBE (sigma=0.005 Ha), counterpoise triad in one cell. E_c are correlation energies in Ha. Interaction correlation energy = E(CO/Cu) - E(Cu) - E(CO). reference = exact frequency-form dRPA of the same state (source per size).",
+ "geometry": "production/geometry.py N builds the NxN cell from Ye's relaxed 2x2 atop cell (production/data/atop_surf+mol.xyz); geometry/atop{N}x{N}_surf+mol.xyz are the cells used",
+ "sizes": {
+  "2x2": {
+   "n_cu": 16,
+   "reference_source": "pytc frequency integral, 400 Legendre points, w0=0.005 Ha",
+   "systems": {
+    "CO/Cu": {
+     "reference": -9.789794199576583,
+     "reference_grids": {
+      "nw100_w0.05": -9.789794179561836,
+      "nw200_w0.05": -9.789794176806964,
+      "nw200_w0.5": -9.789794170006989,
+      "nw400_w0.005": -9.789794199576583
+     },
+     "window": {
+      "n_O": 166,
+      "n_V": 294,
+      "n_frac": 18,
+      "n_pair": 48804,
+      "n_live": 48480
+     },
+     "runs": [
+      {
+       "rule": "relative",
+       "tau": 0.5,
+       "e_c": -1.4471345572117964,
+       "rank": 6,
+       "iterations": 5,
+       "converged": true,
+       "stop_reason": "energy-plateau",
+       "max_s": 0.40527966501671625,
+       "discarded_energy": -0.01974274731937847,
+       "seconds": 1.4993846416473389
+      },
+      {
+       "rule": "relative",
+       "tau": 0.05,
+       "e_c": -8.371508206195895,
+       "rank": 125,
+       "iterations": 21,
+       "converged": true,
+       "stop_reason": "energy-plateau",
+       "max_s": 0.6706872431148835,
+       "discarded_energy": -0.07618198893405931,
+       "seconds": 16.24080538749695
+      },
+      {
+       "rule": "relative",
+       "tau": 0.01,
+       "e_c": -9.713281430494538,
+       "rank": 903,
+       "iterations": 37,
+       "converged": true,
+       "stop_reason": "energy-plateau",
+       "max_s": 0.6863602765355152,
+       "discarded_energy": -0.026311802131554866,
+       "seconds": 171.93428707122803
+      },
+      {
+       "rule": "relative",
+       "tau": 0.003,
+       "e_c": -9.784087405588014,
+       "rank": 1696,
+       "iterations": 31,
+       "converged": true,
+       "stop_reason": "energy-plateau",
+       "max_s": 0.6865328289323054,
+       "discarded_energy": -0.0033871629359611467,
+       "seconds": 381.25309205055237
+      },
+      {
+       "rule": "relative",
+       "tau": 0.001,
+       "e_c": -9.788842615073913,
+       "rank": 2180,
+       "iterations": 38,
+       "converged": true,
+       "stop_reason": "energy-plateau",
+       "max_s": 0.6867035607990226,
+       "discarded_energy": -0.0006202813069396757,
+       "seconds": 881.1852552890778
+      },
+      {
+       "rule": "relative",
+       "tau": 0.0003,
+       "e_c": -9.789751982930937,
+       "rank": 2892,
+       "iterations": 46,
+       "converged": true,
+       "stop_reason": "energy-plateau",
+       "max_s": 0.6867184839582675,
+       "discarded_energy": -2.5391682022196434e-05,
+       "seconds": 1917.7987067699432
+      },
+      {
+       "rule": "relative",
+       "tau": 0.0001,
+       "e_c": -9.789786812057317,
+       "rank": 3367,
+       "iterations": 55,
+       "converged": true,
+       "stop_reason": "energy-plateau",
+       "max_s": 0.6867202871382645,
+       "discarded_energy": -4.411300812171497e-06,
+       "seconds": 3294.467178106308
+      }
+     ]
+    },
+    "Cu": {
+     "reference": -9.244793548728488,
+     "reference_grids": {
+      "nw100_w0.05": -9.244793541450175,
+      "nw200_w0.05": -9.244793538766162,
+      "nw200_w0.5": -9.244793526058679,
+      "nw400_w0.005": -9.244793548728488
+     },
+     "window": {
+      "n_O": 161,
+      "n_V": 306,
+      "n_frac": 25,
+      "n_pair": 49266,
+      "n_live": 48237
+     },
+     "runs": [
+      {
+       "rule": "relative",
+       "tau": 0.5,
+       "e_c": -1.6691889394439177,
+       "rank": 7,
+       "iterations": 5,
+       "converged": true,
+       "stop_reason": "energy-plateau",
+       "max_s": 0.4043222936986049,
+       "discarded_energy": -0.02277328114144353,
+       "seconds": 1.5501422882080078
+      },
+      {
+       "rule": "relative",
+       "tau": 0.05,
+       "e_c": -7.855852581477837,
+       "rank": 112,
+       "iterations": 20,
+       "converged": true,
+       "stop_reason": "energy-plateau",
+       "max_s": 0.6574418922320929,
+       "discarded_energy": -0.08004519093971928,
+       "seconds": 15.181334257125854
+      },
+      {
+       "rule": "relative",
+       "tau": 0.01,
+       "e_c": -9.170233622059483,
+       "rank": 864,
+       "iterations": 37,
+       "converged": true,
+       "stop_reason": "energy-plateau",
+       "max_s": 0.6751981352298525,
+       "discarded_energy": -0.024845838085692126,
+       "seconds": 154.93691110610962
+      },
+      {
+       "rule": "relative",
+       "tau": 0.003,
+       "e_c": -9.239426150275023,
+       "rank": 1650,
+       "iterations": 33,
+       "converged": true,
+       "stop_reason": "energy-plateau",
+       "max_s": 0.6754101846800785,
+       "discarded_energy": -0.003256159237054604,
+       "seconds": 404.5634503364563
+      },
+      {
+       "rule": "relative",
+       "tau": 0.001,
+       "e_c": -9.243865157707921,
+       "rank": 2109,
+       "iterations": 37,
+       "converged": true,
+       "stop_reason": "energy-plateau",
+       "max_s": 0.6754915941930559,
+       "discarded_energy": -0.0006043452774716684,
+       "seconds": 815.3298132419586
+      },
+      {
+       "rule": "relative",
+       "tau": 0.0003,
+       "e_c": -9.244753439012257,
+       "rank": 2806,
+       "iterations": 46,
+       "converged": true,
+       "stop_reason": "energy-plateau",
+       "max_s": 0.6755033184108481,
+       "discarded_energy": -2.434742938237004e-05,
+       "seconds": 1832.743361234665
+      },
+      {
+       "rule": "relative",
+       "tau": 0.0001,
+       "e_c": -9.244786426619712,
+       "rank": 3265,
+       "iterations": 55,
+       "converged": true,
+       "stop_reason": "energy-plateau",
+       "max_s": 0.6755046313507947,
+       "discarded_energy": -4.279615121971022e-06,
+       "seconds": 3110.387955188751
+      }
+     ]
+    },
+    "CO": {
+     "reference": -0.44139698441823144,
+     "reference_grids": {
+      "nw100_w0.05": -0.44139698443815195,
+      "nw200_w0.05": -0.44139698441852016,
+      "nw200_w0.5": -0.44139698441851877,
+      "nw400_w0.005": -0.44139698441823144
+     },
+     "window": {
+      "n_O": 5,
+      "n_V": 437,
+      "n_frac": 0,
+      "n_pair": 2185,
+      "n_live": 2185
+     },
+     "runs": [
+      {
+       "rule": "relative",
+       "tau": 0.5,
+       "e_c": -0.18096220398364926,
+       "rank": 1,
+       "iterations": 4,
+       "converged": true,
+       "stop_reason": "energy-plateau",
+       "max_s": 0.32151769603088654,
+       "discarded_energy": -9.872426765828257e-05,
+       "seconds": 0.5176279544830322
+      },
+      {
+       "rule": "relative",
+       "tau": 0.05,
+       "e_c": -0.4234783163008228,
+       "rank": 18,
+       "iterations": 21,
+       "converged": true,
+       "stop_reason": "energy-plateau",
+       "max_s": 0.3585092894890623,
+       "discarded_energy": -0.0027713531693795484,
+       "seconds": 5.974731206893921
+      },
+      {
+       "rule": "relative",
+       "tau": 0.01,
+       "e_c": -0.44087829876171836,
+       "rank": 53,
+       "iterations": 19,
+       "converged": true,
+       "stop_reason": "energy-plateau",
+       "max_s": 0.3586165430562872,
+       "discarded_energy": -0.0002673723287979226,
+       "seconds": 8.195136308670044
+      },
+      {
+       "rule": "relative",
+       "tau": 0.003,
+       "e_c": -0.4413452021257232,
+       "rank": 70,
+       "iterations": 19,
+       "converged": true,
+       "stop_reason": "energy-plateau",
+       "max_s": 0.35862205381122364,
+       "discarded_energy": -2.330654252848838e-05,
+       "seconds": 9.319807529449463
+      },
+      {
+       "rule": "relative",
+       "tau": 0.001,
+       "e_c": -0.4413884489058416,
+       "rank": 90,
+       "iterations": 21,
+       "converged": true,
+       "stop_reason": "energy-plateau",
+       "max_s": 0.35862411271342054,
+       "discarded_energy": -4.057907363156726e-06,
+       "seconds": 10.924200057983398
+      },
+      {
+       "rule": "relative",
+       "tau": 0.0003,
+       "e_c": -0.44139555063725006,
+       "rank": 122,
+       "iterations": 24,
+       "converged": true,
+       "stop_reason": "energy-plateau",
+       "max_s": 0.3586243849702623,
+       "discarded_energy": -8.69082515595929e-07,
+       "seconds": 14.909393310546875
+      },
+      {
+       "rule": "relative",
+       "tau": 0.0001,
+       "e_c": -0.4413967646212946,
+       "rank": 153,
+       "iterations": 23,
+       "converged": true,
+       "stop_reason": "energy-plateau",
+       "max_s": 0.35862439502241605,
+       "discarded_energy": -1.4111900268745762e-07,
+       "seconds": 15.12254524230957
+      }
+     ]
+    }
+   }
+  },
+  "3x3": {
+   "n_cu": 36,
+   "reference_source": "fcdmft periodic Gamma RPA, 100 Legendre points, w0=0.05 Ha",
+   "systems": {
+    "CO/Cu": {
+     "reference": -20.70486676557323,
+     "reference_grids_pytc": {
+      "nw100_w0.05": -20.704865250700102,
+      "nw200_w0.05": -20.704865127497026,
+      "nw200_w0.5": -20.70486505801819,
+      "nw400_w0.005": -20.704865127061492
+     },
+     "window": {
+      "n_O": 354,
+      "n_V": 697,
+      "n_frac": 89,
+      "n_pair": 246738,
+      "n_live": 240315
+     },
+     "runs": [
+      {
+       "rule": "absolute",
+       "tau": 0.5,
+       "e_c": -0.23745633986637046,
+       "rank": 1,
+       "iterations": 5,
+       "converged": true,
+       "stop_reason": "energy-plateau",
+       "max_s": 0.338781362538089,
+       "discarded_energy": -0.0023286431877058483,
+       "seconds": 2.9933698177337646
+      },
+      {
+       "rule": "absolute",
+       "tau": 0.05,
+       "e_c": -17.49691620593631,
+       "rank": 245,
+       "iterations": 36,
+       "converged": true,
+       "stop_reason": "energy-plateau",
+       "max_s": 0.6008646453581459,
+       "discarded_energy": -0.18800041068077292,
+       "seconds": 172.06486821174622
+      },
+      {
+       "rule": "absolute",
+       "tau": 0.01,
+       "e_c": -20.416790952195285,
+       "rank": 1636,
+       "iterations": 75,
+       "converged": true,
+       "stop_reason": "energy-plateau",
+       "max_s": 0.6073986911861523,
+       "discarded_energy": -0.12776204326004745,
+       "seconds": 4109.691097021103
+      },
+      {
+       "rule": "absolute",
+       "tau": 0.003,
+       "e_c": -20.656685073815854,
+       "rank": 3092,
+       "iterations": 49,
+       "converged": true,
+       "stop_reason": "energy-plateau",
+       "max_s": 0.6074829402582671,
+       "discarded_energy": -0.030778444854594023,
+       "seconds": 7564.48903632164
+      },
+      {
+       "rule": "absolute",
+       "tau": 0.001,
+       "e_c": -20.700740018435784,
+       "rank": 4394,
+       "iterations": 37,
+       "converged": true,
+       "stop_reason": "energy-plateau",
+       "max_s": 0.6074759869395516,
+       "discarded_energy": -0.0025470730267764764,
+       "seconds": 11927.275079965591
+      },
+      {
+       "rule": "absolute",
+       "tau": 0.0003,
+       "e_c": -20.70458226952584,
+       "rank": 5980,
+       "iterations": 64,
+       "converged": true,
+       "stop_reason": "energy-plateau",
+       "max_s": 0.6075139260433613,
+       "discarded_energy": -0.00017876948636926705,
+       "seconds": 41318.8824160099
+      },
+      {
+       "rule": "relative",
+       "tau": 0.5,
+       "e_c": -1.8165680366573045,
+       "rank": 8,
+       "iterations": 5,
+       "converged": true,
+       "stop_reason": "energy-plateau",
+       "max_s": 0.34066026864472354,
+       "discarded_energy": -0.02377778939896795,
+       "seconds": 4.972684860229492
+      },
+      {
+       "rule": "relative",
+       "tau": 0.05,
+       "e_c": -17.73899861470946,
+       "rank": 290,
+       "iterations": 23,
+       "converged": true,
+       "stop_reason": "energy-plateau",
+       "max_s": 0.5975235021898794,
+       "discarded_energy": -0.1683309979618223,
+       "seconds": 154.06941676139832
+      },
+      {
+       "rule": "relative",
+       "tau": 0.01,
+       "e_c": -20.548854303283527,
+       "rank": 1967,
+       "iterations": 36,
+       "converged": true,
+       "stop_reason": "energy-plateau",
+       "max_s": 0.6072401676579188,
+       "discarded_energy": -0.050013880698739875,
+       "seconds": 2089.2515861988068
+      },
+      {
+       "rule": "relative",
+       "tau": 0.003,
+       "e_c": -20.693887776838505,
+       "rank": 3756,
+       "iterations": 32,
+       "converged": true,
+       "stop_reason": "energy-plateau",
+       "max_s": 0.6073935391859645,
+       "discarded_energy": -0.006365212347616318,
+       "seconds": 5762.248797893524
+      },
+      {
+       "rule": "relative",
+       "tau": 0.001,
+       "e_c": -20.703030288339686,
+       "rank": 4956,
+       "iterations": 40,
+       "converged": true,
+       "stop_reason": "energy-plateau",
+       "max_s": 0.6074998089170106,
+       "discarded_energy": -0.001128918011199916,
+       "seconds": 13911.403130292892
+      },
+      {
+       "rule": "relative",
+       "tau": 0.0003,
+       "e_c": -20.704770866277293,
+       "rank": 6590,
+       "iterations": 58,
+       "converged": true,
+       "stop_reason": "energy-plateau",
+       "max_s": 0.6075139469869126,
+       "discarded_energy": -4.938692290430566e-05,
+       "seconds": 38649.76623272896
+      }
+     ]
+    },
+    "Cu": {
+     "reference": -20.233928204857165,
+     "reference_grids_pytc": {
+      "nw100_w0.05": -20.233926076338502,
+      "nw200_w0.05": -20.23392595134762,
+      "nw200_w0.5": -20.233925841866377,
+      "nw400_w0.005": -20.233925951003798
+     },
+     "window": {
+      "n_O": 347,
+      "n_V": 703,
+      "n_frac": 88,
+      "n_pair": 243941,
+      "n_live": 238315
+     },
+     "runs": [
+      {
+       "rule": "absolute",
+       "tau": 0.5,
+       "e_c": -0.22716190139783876,
+       "rank": 1,
+       "iterations": 5,
+       "converged": true,
+       "stop_reason": "energy-plateau",
+       "max_s": 0.32750166548448634,
+       "discarded_energy": -0.0026829435616514043,
+       "seconds": 3.8805439472198486
+      },
+      {
+       "rule": "absolute",
+       "tau": 0.05,
+       "e_c": -17.048120625550762,
+       "rank": 234,
+       "iterations": 34,
+       "converged": true,
+       "stop_reason": "energy-plateau",
+       "max_s": 0.6069385194991002,
+       "discarded_energy": -0.16140202141259472,
+       "seconds": 251.18171548843384
+      },
+      {
+       "rule": "absolute",
+       "tau": 0.01,
+       "e_c": -19.959712684303653,
+       "rank": 1634,
+       "iterations": 81,
+       "converged": true,
+       "stop_reason": "energy-plateau",
+       "max_s": 0.6136115204034226,
+       "discarded_energy": -0.12321889704804226,
+       "seconds": 6649.215430498123
+      },
+      {
+       "rule": "absolute",
+       "tau": 0.003,
+       "e_c": -20.185703823961962,
+       "rank": 3035,
+       "iterations": 50,
+       "converged": true,
+       "stop_reason": "energy-plateau",
+       "max_s": 0.6136885442836435,
+       "discarded_energy": -0.030868300265295932,
+       "seconds": 9276.90611577034
+      },
+      {
+       "rule": "absolute",
+       "tau": 0.001,
+       "e_c": -20.229909761594225,
+       "rank": 4337,
+       "iterations": 37,
+       "converged": true,
+       "stop_reason": "energy-plateau",
+       "max_s": 0.613681257143942,
+       "discarded_energy": -0.002525584787804232,
+       "seconds": 13957.684168338776
+      },
+      {
+       "rule": "absolute",
+       "tau": 0.0003,
+       "e_c": -20.233642614662802,
+       "rank": 5890,
+       "iterations": 54,
+       "converged": true,
+       "stop_reason": "energy-plateau",
+       "max_s": 0.6137046685464813,
+       "discarded_energy": -0.00017539370930320586,
+       "seconds": 29628.2506210804
+      },
+      {
+       "rule": "relative",
+       "tau": 0.5,
+       "e_c": -1.8023731449443017,
+       "rank": 8,
+       "iterations": 5,
+       "converged": true,
+       "stop_reason": "energy-plateau",
+       "max_s": 0.33391738399805326,
+       "discarded_energy": -0.025135224778849954,
+       "seconds": 8.012783765792847
+      },
+      {
+       "rule": "relative",
+       "tau": 0.05,
+       "e_c": -17.29709937777444,
+       "rank": 275,
+       "iterations": 23,
+       "converged": true,
+       "stop_reason": "energy-plateau",
+       "max_s": 0.6038792138272243,
+       "discarded_energy": -0.17016638825697292,
+       "seconds": 122.07758951187134
+      },
+      {
+       "rule": "relative",
+       "tau": 0.01,
+       "e_c": -20.07881887955931,
+       "rank": 1924,
+       "iterations": 36,
+       "converged": true,
+       "stop_reason": "energy-plateau",
+       "max_s": 0.6134841321273047,
+       "discarded_energy": -0.048524180110289764,
+       "seconds": 2125.399932861328
+      },
+      {
+       "rule": "relative",
+       "tau": 0.003,
+       "e_c": -20.223041907436663,
+       "rank": 3699,
+       "iterations": 33,
+       "converged": true,
+       "stop_reason": "energy-plateau",
+       "max_s": 0.6136291204070219,
+       "discarded_energy": -0.006441062299684534,
+       "seconds": 6051.894155740738
+      },
+      {
+       "rule": "relative",
+       "tau": 0.001,
+       "e_c": -20.232136643542677,
+       "rank": 4883,
+       "iterations": 40,
+       "converged": true,
+       "stop_reason": "energy-plateau",
+       "max_s": 0.6136977145580845,
+       "discarded_energy": -0.0011366259793850618,
+       "seconds": 14433.151177167892
+      },
+      {
+       "rule": "relative",
+       "tau": 0.0003,
+       "e_c": -20.233825638436933,
+       "rank": 6483,
+       "iterations": 49,
+       "converged": true,
+       "stop_reason": "energy-plateau",
+       "max_s": 0.6137046558263795,
+       "discarded_energy": -4.948545388259419e-05,
+       "seconds": 30569.46327161789
+      }
+     ]
+    },
+    "CO": {
+     "reference": -0.436587482981565,
+     "reference_grids_pytc": {
+      "nw100_w0.05": -0.43658748313027695,
+      "nw200_w0.05": -0.4365874831339242,
+      "nw200_w0.5": -0.4365874831339231,
+      "nw400_w0.005": -0.43658748313397827
+     },
+     "window": {
+      "n_O": 5,
+      "n_V": 957,
+      "n_frac": 0,
+      "n_pair": 4785,
+      "n_live": 4785
+     },
+     "runs": [
+      {
+       "rule": "absolute",
+       "tau": 0.5,
+       "e_c": -0.17577988784006462,
+       "rank": 1,
+       "iterations": 4,
+       "converged": true,
+       "stop_reason": "energy-plateau",
+       "max_s": 0.3138870973613724,
+       "discarded_energy": -0.0001717835961098485,
+       "seconds": 5.2462499141693115
+      },
+      {
+       "rule": "absolute",
+       "tau": 0.05,
+       "e_c": -0.3372509609435877,
+       "rank": 6,
+       "iterations": 16,
+       "converged": true,
+       "stop_reason": "energy-plateau",
+       "max_s": 0.3474098822215602,
+       "discarded_energy": -0.01224670666825803,
+       "seconds": 16.539220571517944
+      },
+      {
+       "rule": "absolute",
+       "tau": 0.01,
+       "e_c": -0.4316366449019805,
+       "rank": 33,
+       "iterations": 32,
+       "converged": true,
+       "stop_reason": "energy-plateau",
+       "max_s": 0.3511647012987893,
+       "discarded_energy": -0.0020972436386298395,
+       "seconds": 34.78385400772095
+      },
+      {
+       "rule": "absolute",
+       "tau": 0.003,
+       "e_c": -0.4362878349866037,
+       "rank": 57,
+       "iterations": 23,
+       "converged": true,
+       "stop_reason": "energy-plateau",
+       "max_s": 0.351208698768096,
+       "discarded_energy": -0.00016576798263805205,
+       "seconds": 26.487051963806152
+      },
+      {
+       "rule": "absolute",
+       "tau": 0.001,
+       "e_c": -0.43654221632216117,
+       "rank": 70,
+       "iterations": 25,
+       "converged": true,
+       "stop_reason": "energy-plateau",
+       "max_s": 0.35121457703969466,
+       "discarded_energy": -2.2444633912316283e-05,
+       "seconds": 34.47391104698181
+      },
+      {
+       "rule": "absolute",
+       "tau": 0.0003,
+       "e_c": -0.43657971616031804,
+       "rank": 91,
+       "iterations": 28,
+       "converged": true,
+       "stop_reason": "energy-plateau",
+       "max_s": 0.35121536898927475,
+       "discarded_energy": -3.9944772809171675e-06,
+       "seconds": 38.44146919250488
+      },
+      {
+       "rule": "absolute",
+       "tau": 0.0001,
+       "e_c": -0.43658614291270614,
+       "rank": 122,
+       "iterations": 30,
+       "converged": true,
+       "stop_reason": "energy-plateau",
+       "max_s": 0.3512154638365526,
+       "discarded_energy": -7.887497752578754e-07,
+       "seconds": 48.52570128440857
+      },
+      {
+       "rule": "relative",
+       "tau": 0.5,
+       "e_c": -0.17577988784006462,
+       "rank": 1,
+       "iterations": 4,
+       "converged": true,
+       "stop_reason": "energy-plateau",
+       "max_s": 0.3138870973613724,
+       "discarded_energy": -0.0001717835961098485,
+       "seconds": 1.6523668766021729
+      },
+      {
+       "rule": "relative",
+       "tau": 0.05,
+       "e_c": -0.42497343530261866,
+       "rank": 22,
+       "iterations": 26,
+       "converged": true,
+       "stop_reason": "energy-plateau",
+       "max_s": 0.35114298046929876,
+       "discarded_energy": -0.002077064946067359,
+       "seconds": 20.253116369247437
+      },
+      {
+       "rule": "relative",
+       "tau": 0.01,
+       "e_c": -0.436085832227954,
+       "rank": 53,
+       "iterations": 19,
+       "converged": true,
+       "stop_reason": "energy-plateau",
+       "max_s": 0.3511968353782193,
+       "discarded_energy": -0.0002512342668257408,
+       "seconds": 10.438393831253052
+      },
+      {
+       "rule": "relative",
+       "tau": 0.003,
+       "e_c": -0.43654024245100875,
+       "rank": 70,
+       "iterations": 20,
+       "converged": true,
+       "stop_reason": "energy-plateau",
+       "max_s": 0.3512117955588857,
+       "discarded_energy": -2.011120535094473e-05,
+       "seconds": 12.58856725692749
+      },
+      {
+       "rule": "relative",
+       "tau": 0.001,
+       "e_c": -0.43657901327627907,
+       "rank": 90,
+       "iterations": 23,
+       "converged": true,
+       "stop_reason": "energy-plateau",
+       "max_s": 0.3512150451811908,
+       "discarded_energy": -3.820302291747177e-06,
+       "seconds": 14.626136302947998
+      },
+      {
+       "rule": "relative",
+       "tau": 0.0003,
+       "e_c": -0.4365861246611782,
+       "rank": 122,
+       "iterations": 26,
+       "converged": true,
+       "stop_reason": "energy-plateau",
+       "max_s": 0.35121545435741625,
+       "discarded_energy": -7.462322848079444e-07,
+       "seconds": 19.63096809387207
+      },
+      {
+       "rule": "relative",
+       "tau": 0.0001,
+       "e_c": -0.43658731769130144,
+       "rank": 160,
+       "iterations": 30,
+       "converged": true,
+       "stop_reason": "energy-plateau",
+       "max_s": 0.3512154662444945,
+       "discarded_energy": -1.0154079779988176e-07,
+       "seconds": 22.51426410675049
+      }
+     ]
+    }
+   }
+  },
+  "4x4": {
+   "n_cu": 64,
+   "reference_source": "fcdmft periodic Gamma RPA, 100 Legendre points, w0=0.05 Ha",
+   "systems": {
+    "CO/Cu": {
+     "reference": -37.01014262033155,
+     "window": {
+      "n_O": 640,
+      "n_V": 1138,
+      "n_frac": 88,
+      "n_pair": 728320,
+      "n_live": 716705
+     },
+     "runs": [
+      {
+       "rule": "relative",
+       "tau": 0.05,
+       "e_c": -31.69883665600813,
+       "rank": 494,
+       "iterations": 27,
+       "converged": true,
+       "stop_reason": "energy-plateau",
+       "max_s": 0.6607905267894458,
+       "discarded_energy": -0.2982392155804083,
+       "seconds": 894.2401556968689
+      },
+      {
+       "rule": "relative",
+       "tau": 0.01,
+       "e_c": -36.72385652958675,
+       "rank": 3455,
+       "iterations": 41,
+       "converged": true,
+       "stop_reason": "energy-plateau",
+       "max_s": 0.6730526603406511,
+       "discarded_energy": -0.09382743525009693,
+       "seconds": 17812.100314855576
+      },
+      {
+       "rule": "relative",
+       "tau": 0.003,
+       "e_c": -36.98803490093486,
+       "rank": 6527,
+       "iterations": 33,
+       "converged": true,
+       "stop_reason": "energy-plateau",
+       "max_s": 0.6730583439312042,
+       "discarded_energy": -0.012718166629860176,
+       "seconds": 63611.52349805832
+      }
+     ]
+    },
+    "Cu": {
+     "reference": -36.547733347237575,
+     "window": {
+      "n_O": 635,
+      "n_V": 1143,
+      "n_frac": 88,
+      "n_pair": 725805,
+      "n_live": 714797
+     },
+     "runs": [
+      {
+       "rule": "relative",
+       "tau": 0.05,
+       "e_c": -31.290884226344026,
+       "rank": 486,
+       "iterations": 27,
+       "converged": true,
+       "stop_reason": "energy-plateau",
+       "max_s": 0.6573275245126625,
+       "discarded_energy": -0.2960965455638145,
+       "seconds": 862.1092762947083
+      },
+      {
+       "rule": "relative",
+       "tau": 0.01,
+       "e_c": -36.26387167977701,
+       "rank": 3420,
+       "iterations": 41,
+       "converged": true,
+       "stop_reason": "energy-plateau",
+       "max_s": 0.6701562982896,
+       "discarded_energy": -0.0921343436125629,
+       "seconds": 18463.3197388649
+      },
+      {
+       "rule": "relative",
+       "tau": 0.003,
+       "e_c": -36.525526125860864,
+       "rank": 6457,
+       "iterations": 32,
+       "converged": true,
+       "stop_reason": "energy-plateau",
+       "max_s": 0.6700897460345631,
+       "discarded_energy": -0.012593398675185757,
+       "seconds": 53518.64632630348
+      }
+     ]
+    },
+    "CO": {
+     "reference": -0.43597034669686585,
+     "window": {
+      "n_O": 5,
+      "n_V": 1685,
+      "n_frac": 0,
+      "n_pair": 8425,
+      "n_live": 8425
+     },
+     "runs": [
+      {
+       "rule": "relative",
+       "tau": 0.05,
+       "e_c": -0.4192440984702461,
+       "rank": 19,
+       "iterations": 22,
+       "converged": true,
+       "stop_reason": "energy-plateau",
+       "max_s": 0.3497829433018673,
+       "discarded_energy": -0.002790922489210305,
+       "seconds": 95.6720085144043
+      },
+      {
+       "rule": "relative",
+       "tau": 0.01,
+       "e_c": -0.4354673267936509,
+       "rank": 53,
+       "iterations": 19,
+       "converged": true,
+       "stop_reason": "energy-plateau",
+       "max_s": 0.3498664555974393,
+       "discarded_energy": -0.0002553196817553459,
+       "seconds": 82.50565028190613
+      },
+      {
+       "rule": "relative",
+       "tau": 0.003,
+       "e_c": -0.4359237991076071,
+       "rank": 70,
+       "iterations": 20,
+       "converged": true,
+       "stop_reason": "energy-plateau",
+       "max_s": 0.3498758439249955,
+       "discarded_energy": -1.964713079321153e-05,
+       "seconds": 92.84104442596436
+      }
+     ]
+    }
+   }
+  }
+ }
+}

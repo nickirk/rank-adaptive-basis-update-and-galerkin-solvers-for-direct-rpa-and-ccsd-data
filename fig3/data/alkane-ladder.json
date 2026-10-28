@@ -1,0 +1,84 @@
+{
+ "description": "BUG-RPA on linear alkanes C_nH_{2n+2}, cc-pVDZ, tau=1e-4. 'resident' is the accepted C5-C60 series (device-resident dataflow); 'host_backed' is the C70-C130 extension (host-backed dataflow, panel width 8192, no preconditioner, exclusive H200 allocations).",
+ "resident": {
+  "carbons": [
+   5,
+   10,
+   15,
+   20,
+   25,
+   30,
+   35,
+   40,
+   50,
+   60
+  ],
+  "rank": [
+   565,
+   1132,
+   1697,
+   2265,
+   2832,
+   3398,
+   3963,
+   4535,
+   5661,
+   6794
+  ],
+  "device_peak_GB": [
+   0.16,
+   0.79,
+   2.08,
+   4.28,
+   7.75,
+   13.91,
+   19.68,
+   28.66,
+   54.39,
+   101.6
+  ]
+ },
+ "host_backed": {
+  "carbons": [
+   70,
+   80,
+   90,
+   100,
+   110,
+   120,
+   130
+  ],
+  "rank": [
+   7921,
+   9067,
+   10192,
+   11321,
+   12451,
+   13577,
+   14732
+  ],
+  "device_peak_GiB": [
+   12.5,
+   16.38,
+   20.7,
+   25.54,
+   30.83,
+   36.7,
+   43.17
+  ],
+  "wall_s": [
+   1673.7,
+   2374.1,
+   3379.6,
+   5089.2,
+   7528.4,
+   8295.2,
+   11559.3
+  ]
+ },
+ "notes": {
+  "C110_wall": "Not reproducible: three runs on the same fixture gave 15435.1, 7528.4 and 16322.1 s with identical iterations (29), rank (12451) and energy (-19.063104330405963); the spread comes from a blocking host phase. The 7528.4 s measurement is reported; the spread is stated in the text.",
+  "C120_wall": "Reproduces: 8295.2 s banked vs 9335.9 s rerun."
+ },
+ "device_arena_GB": 135.0
+}

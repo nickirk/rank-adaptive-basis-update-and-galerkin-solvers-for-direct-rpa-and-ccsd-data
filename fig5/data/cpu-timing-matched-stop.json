@@ -1,0 +1,176 @@
+{
+ "description": "CPU timing at matched stopping, Hohenstein-Martinez water clusters, TZVP (as the CCSD water benchmark), BUG-CCSD tau = 3e-3 on the NumPy/BLAS host path (pytc d5a8bab) vs canonical PySCF 2.11.0 DF-RCCSD with pytblis einsum (conv 1e-9). canonical_matched_s = canonical wall time at the first cycle passing BUG's stopping rule |dE| < tau^2|E| on three consecutive cycles (log timestamps); bug_s = BUG solver call. One Grace node, 2 x 24-core Xeon Gold 6442Y, 48 threads, 480 GB; SCF excluded.",
+ "tau": 0.003,
+ "rows": [
+  {
+   "n_water": 5,
+   "canonical_matched_cycle": 10,
+   "canonical_matched_s": 44.34863169211894,
+   "canonical_full_s": 72.54863150138408,
+   "canonical_cycles": 16,
+   "canonical_e_corr": -1.1450390183746775,
+   "canonical_job": "Grace 61686588",
+   "canonical_timing": "timestamps",
+   "bug_s": 146.89664763119072,
+   "bug_iterations": 13,
+   "bug_rank": 344,
+   "bug_e_corr": -1.1452768884973752,
+   "bug_job": "Grace 61724800",
+   "ratio_bug_over_canonical": 3.3123152175469546
+  },
+  {
+   "n_water": 10,
+   "canonical_matched_cycle": 10,
+   "canonical_matched_s": 588.1675516720861,
+   "canonical_full_s": 935.6675516720861,
+   "canonical_cycles": 16,
+   "canonical_e_corr": -2.301276644401242,
+   "canonical_job": "Grace 61686589",
+   "canonical_timing": "timestamps",
+   "bug_s": 1352.5249891439453,
+   "bug_iterations": 15,
+   "bug_rank": 720,
+   "bug_e_corr": -2.301697116013641,
+   "bug_job": "Grace 61724801",
+   "ratio_bug_over_canonical": 2.2995573035249692
+  },
+  {
+   "n_water": 15,
+   "canonical_matched_cycle": 10,
+   "canonical_matched_s": 3968.0979218641296,
+   "canonical_full_s": 6287.59792186413,
+   "canonical_cycles": 16,
+   "canonical_e_corr": -3.4586662245172946,
+   "canonical_job": "Grace 61686590",
+   "canonical_timing": "timestamps",
+   "bug_s": 6544.237276336178,
+   "bug_iterations": 16,
+   "bug_rank": 1086,
+   "bug_e_corr": -3.459300396998598,
+   "bug_job": "Grace 61724802",
+   "ratio_bug_over_canonical": 1.649212646763977
+  },
+  {
+   "n_water": 20,
+   "canonical_matched_cycle": 10,
+   "canonical_matched_s": 17220.821319797076,
+   "canonical_full_s": 30697.621319749393,
+   "canonical_cycles": 18,
+   "canonical_e_corr": -4.60630540286029,
+   "canonical_job": "Grace 61686591",
+   "canonical_timing": "timestamps",
+   "bug_s": 24732.82485097926,
+   "bug_iterations": 16,
+   "bug_rank": 1435,
+   "bug_e_corr": -4.607156057445171,
+   "bug_job": "Grace 61724803",
+   "ratio_bug_over_canonical": 1.4362163332213649
+  },
+  {
+   "n_water": 25,
+   "canonical_matched_cycle": 10,
+   "canonical_matched_s": 58196.50752719212,
+   "canonical_full_s": 104525.40752728749,
+   "canonical_cycles": 18,
+   "canonical_e_corr": -5.754514551999249,
+   "canonical_job": "Grace 61686592",
+   "canonical_timing": "timestamps",
+   "bug_s": 63363.327643608674,
+   "bug_iterations": 16,
+   "bug_rank": 1801,
+   "bug_e_corr": -5.755533210513036,
+   "bug_job": "Grace 61724804",
+   "ratio_bug_over_canonical": 1.0887823056048918
+  },
+  {
+   "n_water": 30,
+   "canonical_matched_cycle": 10,
+   "canonical_matched_s": 162419.312574205,
+   "canonical_full_s": 291198.312574205,
+   "canonical_cycles": 18,
+   "canonical_e_corr": -6.907499385297662,
+   "canonical_job": "Grace 61686593",
+   "canonical_timing": "timestamps",
+   "bug_s": 169386.76217870787,
+   "bug_iterations": 17,
+   "bug_rank": 2179,
+   "bug_e_corr": -6.908803277123481,
+   "bug_job": "Grace 61724805",
+   "ratio_bug_over_canonical": 1.0428979133951182
+  }
+ ],
+ "loglog_fits": {
+  "description": "least-squares fit of ln t = p ln N + c over the clusters in the range; std_err from the residuals (n-2 dof). Exponents rise with the fit window (pre-asymptotic); the last four points (15-30) match the convention of the earlier GPU per-iteration fit.",
+  "N_5_30": {
+   "bug_s": {
+    "exponent": 3.92203938137791,
+    "std_err": 0.17562908308483113,
+    "prefactor_s": 0.20599258363287956
+   },
+   "canonical_matched_s": {
+    "exponent": 4.591790226357765,
+    "std_err": 0.1961223469475017,
+    "prefactor_s": 0.02033245470833894
+   },
+   "bug_s_per_iteration": {
+    "exponent": 3.787277603517398,
+    "std_err": 0.18977505993901644,
+    "prefactor_s": 0.01920504428346968
+   }
+  },
+  "N_10_30": {
+   "bug_s": {
+    "exponent": 4.372020450923214,
+    "std_err": 0.13144749642940934,
+    "prefactor_s": 0.05245956978840073
+   },
+   "canonical_matched_s": {
+    "exponent": 5.111798705875812,
+    "std_err": 0.11162096068876406,
+    "prefactor_s": 0.004185223966317684
+   },
+   "bug_s_per_iteration": {
+    "exponent": 4.280284580586948,
+    "std_err": 0.12963548516460266,
+    "prefactor_s": 0.004291304157432406
+   }
+  },
+  "N_15_30": {
+   "bug_s": {
+    "exponent": 4.634944762481478,
+    "std_err": 0.13835018103377475,
+    "prefactor_s": 0.02281366017588781
+   },
+   "canonical_matched_s": {
+    "exponent": 5.352535283453599,
+    "std_err": 0.0866543663537612,
+    "prefactor_s": 0.0019525684387706951
+   },
+   "bug_s_per_iteration": {
+    "exponent": 4.562476826233195,
+    "std_err": 0.09483127177749862,
+    "prefactor_s": 0.001755731723234842
+   }
+  }
+ },
+ "bug_only_rows": [
+  {
+   "n_water": 35,
+   "bug_s": 317498.4298664527,
+   "bug_e_corr": -8.07061212130239,
+   "bug_job": "Grace 61731796",
+   "bug_code": "pytc d5a8bab sha256 5c24740e2872b71e23b002a42cf8b8d488fd68888c10b960cd0fde56edf21ce1",
+   "bug_tol": 0.003,
+   "bug_peak_rss_gib": 262.1016044616699,
+   "canonical_measured": false,
+   "canonical_matched_s_extrapolated": 359157.5104724676,
+   "canonical_matched_s_extrapolated_band": [
+    354391.84601834614,
+    363987.2609317963
+   ],
+   "canonical_extrapolation": "N_15_30 log-log fit of canonical_matched_s (exponent 5.353 +- 0.087); canonical 35-water run Grace 61818275 OOM in its first CCSD iteration",
+   "ratio_bug_over_canonical_extrapolated": 0.8840088835920128
+  }
+ ],
+ "bug_only_note": "BUG-only clusters beyond the measured canonical series; canonical values there are fit extrapolations, never measurements (Ke 185c86e8, option c)."
+}

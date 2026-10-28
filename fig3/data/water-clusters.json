@@ -1,0 +1,235 @@
+{
+ "description": "BUG-RPA on the Hohenstein-Martinez water clusters (JCP 155, 184110 SI), cc-pVDZ/cc-pVDZ-JKFIT, all electrons, tau 1e-4, one H200 resident; fcdmft frequency-integration dRPA reference (main 0f9e6ae, Gauss-Legendre).",
+ "provenance": {
+  "bug_rpa_job": "Bouchet 27142580",
+  "fixture_pin": "pytc 5181a66",
+  "solver_pin": "pytc 076a063",
+  "fcdmft_job": "Bouchet 27147163",
+  "receipts": "pytc-working-docs 67a51ca workstreams/proj-low-scaling-ccsd/task168-water-clusters/"
+ },
+ "clusters": [
+  {
+   "n_water": 5,
+   "nov": 2375,
+   "naux": 580,
+   "rank": 455,
+   "iterations": 21,
+   "bug_e_corr": -1.1680072071720948,
+   "solver_wall_s": 40.20133351907134,
+   "device_peak_gb": 0.102413824,
+   "rhf_energy": -380.1406989405595,
+   "fcdmft_e_corr_nw40": -1.168007292861959,
+   "fcdmft_e_corr_nw60": -1.1680072975330145
+  },
+  {
+   "n_water": 10,
+   "nov": 9500,
+   "naux": 1160,
+   "rank": 964,
+   "iterations": 23,
+   "bug_e_corr": -2.3473627361777236,
+   "solver_wall_s": 44.61469480500091,
+   "device_peak_gb": 0.582676736,
+   "rhf_energy": -760.3067279128248,
+   "fcdmft_e_corr_nw40": -2.3473629910829303,
+   "fcdmft_e_corr_nw60": -2.3473630004885497
+  },
+  {
+   "n_water": 15,
+   "nov": 21375,
+   "naux": 1740,
+   "rank": 1456,
+   "iterations": 24,
+   "bug_e_corr": -3.5268526386665577,
+   "solver_wall_s": 63.764924108982086,
+   "device_peak_gb": 1.431226368,
+   "rhf_energy": -1140.4890786637054
+  },
+  {
+   "n_water": 20,
+   "nov": 38000,
+   "naux": 2320,
+   "rank": 1925,
+   "iterations": 24,
+   "bug_e_corr": -4.694487591802284,
+   "solver_wall_s": 68.70771606790368,
+   "device_peak_gb": 3.195080448,
+   "rhf_energy": -1520.605392388441
+  },
+  {
+   "n_water": 25,
+   "nov": 59375,
+   "naux": 2900,
+   "rank": 2410,
+   "iterations": 25,
+   "bug_e_corr": -5.867719190550974,
+   "solver_wall_s": 85.05460203997791,
+   "device_peak_gb": 5.857541376,
+   "rhf_energy": -1900.7864346755841
+  },
+  {
+   "n_water": 30,
+   "nov": 85500,
+   "naux": 3480,
+   "rank": 2954,
+   "iterations": 25,
+   "bug_e_corr": -7.048318620952336,
+   "solver_wall_s": 94.56813717505429,
+   "device_peak_gb": 10.01839488,
+   "rhf_energy": -2280.999840233587,
+   "fcdmft_e_corr_nw40": -7.048319534377422,
+   "fcdmft_e_corr_nw60": -7.0483195626659105
+  },
+  {
+   "n_water": 35,
+   "nov": 116375,
+   "naux": 4060,
+   "rank": 3401,
+   "iterations": 25,
+   "bug_e_corr": -8.227453322900741,
+   "solver_wall_s": 99.80514120392036,
+   "device_peak_gb": 15.722274304,
+   "rhf_energy": -2661.1518467888036
+  },
+  {
+   "n_water": 40,
+   "nov": 152000,
+   "naux": 4640,
+   "rank": 3882,
+   "iterations": 25,
+   "bug_e_corr": -9.391239926912363,
+   "solver_wall_s": 115.83272981701884,
+   "device_peak_gb": 23.252386048,
+   "rhf_energy": -3041.3371630629035
+  },
+  {
+   "n_water": 45,
+   "nov": 192375,
+   "naux": 5220,
+   "rank": 4419,
+   "iterations": 26,
+   "bug_e_corr": -10.570351151967873,
+   "solver_wall_s": 159.76052519399673,
+   "device_peak_gb": 33.034591232,
+   "rhf_energy": -3421.4944114630307
+  },
+  {
+   "n_water": 50,
+   "nov": 237500,
+   "naux": 5800,
+   "rank": 4901,
+   "iterations": 26,
+   "bug_e_corr": -11.737409782704882,
+   "solver_wall_s": 187.01416888192762,
+   "device_peak_gb": 44.957764352,
+   "rhf_energy": -3801.6777866196935,
+   "fcdmft_e_corr_nw40": -11.737411320463197
+  }
+ ],
+ "spc_clusters": [
+  {
+   "n_water": 75,
+   "nov": 534375,
+   "naux": 8700,
+   "rank": 7480,
+   "iterations": 28,
+   "bug_e_corr": -17.721708820991594,
+   "solver_wall_s": 9357.795851507224,
+   "device": "one V100 (host-backed, local scratch)",
+   "rhf_energy": -5702.477767960721,
+   "fcdmft_e_corr_nw40": -17.721711250591746,
+   "fcdmft_e_corr_nw60": -17.721711320662255,
+   "geometry_sha256": "05d481d433a50bd9caf0461461b2a927b6c72161d5ca50f16115c30d1f98ee52",
+   "bug_job": "Grace 61414990",
+   "fcdmft_job": "Grace 61404895"
+  },
+  {
+   "n_water": 100,
+   "nov": 950000,
+   "naux": 11600,
+   "rank": 9993,
+   "iterations": 28,
+   "bug_e_corr": -23.64532880371545,
+   "solver_wall_s": 72163.26061743405,
+   "device": "48 CPU cores (host-backed)",
+   "rhf_energy": -7603.278677821021,
+   "fcdmft_e_corr_nw40": -23.645332066728514,
+   "fcdmft_e_corr_nw60": -23.645332160251968,
+   "geometry_sha256": "03f85aaf16cc1dfc2c51ac5d1c0aee1a30705de871b1f05928ed92640568427d",
+   "bug_job": "Grace 61438043",
+   "fcdmft_job": "Grace 61404896",
+   "h200_repeat": {
+    "solver_wall_s": 9240.720706338994,
+    "iterations": 29,
+    "rank": 10012,
+    "bug_e_corr": -23.645328823317573,
+    "device": "one H200 (host-backed), gpu4pyscf 1.8.1 inputs",
+    "job": "Bouchet 30088713",
+    "note": "an earlier repeat of the same input (Bouchet 30069156) took 15890 s; node-to-node variance"
+   }
+  },
+  {
+   "n_water": 130,
+   "nov": 1605500,
+   "naux": 15080,
+   "rank": 13099,
+   "iterations": 29,
+   "bug_e_corr": -30.760808453796827,
+   "solver_wall_s": 17975.177768263005,
+   "device": "one B200 (host-backed)",
+   "rhf_energy": -9884.25309784749,
+   "geometry_sha256": "2c92c2f7b13a97a6d5ad7962dce6cd5043eef51957e6cc0ee95890afd6ebdb5e",
+   "bug_job": "Bouchet 29781246 (pytc 19af7f2)",
+   "inputs_job": "Bouchet 29777783 (gpu4pyscf 1.8.1 DF-RHF, cc-pVDZ-JKFIT default aux, naux 116 per H2O as the CPU inputs)",
+   "fcdmft_e_corr_nw40": -30.76081278554098,
+   "fcdmft_e_corr_nw60": -30.760812907288567,
+   "fcdmft_job": "Grace 61558905",
+   "fcdmft_rhf_energy": -9884.253097847708
+  }
+ ],
+ "spc_description": "Larger clusters (task #182): nearest-neighbour spheres cut from the GROMACS spc216.gro equilibrated SPC water box (300 K, box replicated 3x3x3), same basis, auxiliary basis, all-electron treatment and tau = 1e-4 as the Martinez clusters; fcdmft Gauss-Legendre reference (40 and 60 points). Geometries: pytc-working-docs scripts/proj-low-scaling-ccsd/water_large/water_{75,100}.xyz. (H2O)130 (task #190): SCF and DF factors from gpu4pyscf on one H200, solver on one B200; fcdmft reference on Grace with its own CPU DF-RHF (E_RHF agrees with the GPU SCF to 2e-10 Ha); geometry water_130.xyz.",
+ "h200_host_backed_timing": {
+  "description": "BUG-dRPA solver wall time on one H200 with the host-backed data path of the alkane timing panel (block_rows 8192, 8 CPU threads, pytc 19af7f2), cc-pVDZ/cc-pVDZ-JKFIT, all electrons, tau 1e-4, aug_k 0.35 (residual). Inputs from gpu4pyscf 1.8.1. SCF and DF factor time excluded. The (H2O)100 row is the run on a gpu_h200 node; an earlier repeat on the gpu_devel node (Bouchet 30069156, 250 GB host cap, peak RSS 245 GiB) took 15890 s and is excluded as host-memory limited. (H2O)130 on H200 is pending (a 600 GB-cap attempt, 30043132, failed at its memory limit).",
+  "rows": [
+   {
+    "n_water": 50,
+    "geometry": "Hohenstein-Martinez (H2O)50 (water_50m.xyz; same system as the GPU-resident 50-water row)",
+    "geometry_sha256": "23973b0ffcc550880a0662d56e9186a77a46d7a6f6174e308650e79f9a73f7f7",
+    "solver_wall_s": 1458.4311254,
+    "iterations": 27,
+    "rank": 4903,
+    "bug_e_corr": -11.737409810498113,
+    "peak_rss_gib": 40.21651077270508,
+    "device_peak_bytes": 6338702080,
+    "job": "Bouchet 30043141",
+    "node": "gpu_devel a1122u02n01, 250 GB host"
+   },
+   {
+    "n_water": 75,
+    "geometry": "SPC sphere water_75.xyz",
+    "geometry_sha256": "05d481d433a50bd9caf0461461b2a927b6c72161d5ca50f16115c30d1f98ee52",
+    "solver_wall_s": 4039.913474256,
+    "iterations": 28,
+    "rank": 7479,
+    "bug_e_corr": -17.72170889295612,
+    "peak_rss_gib": 117.99942779541016,
+    "device_peak_bytes": 14223962368,
+    "job": "Bouchet 30043141",
+    "node": "gpu_devel a1122u02n01, 250 GB host"
+   },
+   {
+    "n_water": 100,
+    "geometry": "SPC sphere water_100.xyz",
+    "geometry_sha256": "03f85aaf16cc1dfc2c51ac5d1c0aee1a30705de871b1f05928ed92640568427d",
+    "solver_wall_s": 9240.720706338994,
+    "iterations": 29,
+    "rank": 10012,
+    "bug_e_corr": -23.645328823317573,
+    "peak_rss_gib": 268.4345512390137,
+    "device_peak_bytes": 25250325248,
+    "job": "Bouchet 30088713",
+    "node": "gpu_h200 a1124u02n01, 600 GB host"
+   }
+  ]
+ }
+}

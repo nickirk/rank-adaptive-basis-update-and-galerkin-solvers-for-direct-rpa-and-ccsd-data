@@ -1,0 +1,233 @@
+{
+ "description": "CPU timing at matched stopping, PD benzene dimer (S22 #11) counterpoise interaction energy, CCSD, C 1s frozen. BUG-CCSD on the NumPy/BLAS host path (pytc d5a8bab, bug_loose_ie.sbatch) vs canonical PySCF 2.11.0 DF-RCCSD (conv 1e-9). Each of dimer, A, B stops at its own first cycle passing |dE| < tau^2|E| on three consecutive cycles; times added. IE errors are against the converged canonical CCSD correlation contribution to the IE (kcal/mol). canonical_timing 'uniform-cycle estimate' = log without timestamps (equal cost per cycle). One Grace node, 2 x 24-core Xeon Gold 6442Y, 48 threads, 480 GB; SCF excluded.",
+ "rows": [
+  {
+   "basis": "aug-cc-pVDZ",
+   "tau": 0.01,
+   "canonical_matched_cycles": {
+    "dimer": 9,
+    "A": 9,
+    "B": 9
+   },
+   "canonical_matched_s": 1565.3945013973862,
+   "canonical_full_s": 2771.8945016358048,
+   "canonical_einsum": "pytblis",
+   "canonical_jobs": {
+    "dimer": "Grace 61731603",
+    "A": "Grace 61731604",
+    "B": "Grace 61731605"
+   },
+   "canonical_timing": {
+    "dimer": "timestamps",
+    "A": "timestamps",
+    "B": "timestamps"
+   },
+   "canonical_ie_err_at_matched_kcal": 0.0003933874405381843,
+   "ie_ref_ccsd_corr_kcal": -6.135196260505144,
+   "bug_s": 912.0306512406096,
+   "bug_wall_s": {
+    "A": 165.15140475239605,
+    "B": 162.22004260029644,
+    "dimer": 584.6592038879171
+   },
+   "bug_rank": {
+    "A": 222,
+    "B": 222,
+    "dimer": 444
+   },
+   "bug_ie_err_kcal": -0.07897374430774473,
+   "bug_job": "loose_adz_1e-2_61724806",
+   "speedup_canonical_over_bug": 1.716383653628334
+  },
+  {
+   "basis": "aug-cc-pVDZ",
+   "tau": 0.003,
+   "canonical_matched_cycles": {
+    "dimer": 11,
+    "A": 9,
+    "B": 9
+   },
+   "canonical_matched_s": 1726.3945013973862,
+   "canonical_full_s": 2771.8945016358048,
+   "canonical_einsum": "pytblis",
+   "canonical_jobs": {
+    "dimer": "Grace 61731603",
+    "A": "Grace 61731604",
+    "B": "Grace 61731605"
+   },
+   "canonical_timing": {
+    "dimer": "timestamps",
+    "A": "timestamps",
+    "B": "timestamps"
+   },
+   "canonical_ie_err_at_matched_kcal": -3.761795000833956e-05,
+   "ie_ref_ccsd_corr_kcal": -6.135196260505144,
+   "bug_s": 1931.7505310708657,
+   "bug_wall_s": {
+    "A": 348.3730759881437,
+    "B": 272.24519798718393,
+    "dimer": 1311.132257095538
+   },
+   "bug_rank": {
+    "A": 410,
+    "B": 411,
+    "dimer": 817
+   },
+   "bug_ie_err_kcal": -0.007173854765468057,
+   "bug_job": "loose_adz_3e-3_61724807",
+   "speedup_canonical_over_bug": 0.8936943324873112
+  },
+  {
+   "basis": "aug-cc-pVTZ",
+   "tau": 0.01,
+   "canonical_matched_cycles": {
+    "dimer": 9,
+    "A": 9,
+    "B": 9
+   },
+   "canonical_matched_s": 36012.75364584569,
+   "canonical_full_s": 66556.35364598874,
+   "canonical_einsum": "pytblis",
+   "canonical_jobs": {
+    "dimer": "Grace 61731606",
+    "A": "Grace 61731607",
+    "B": "Grace 61731608"
+   },
+   "canonical_timing": {
+    "dimer": "timestamps",
+    "A": "timestamps",
+    "B": "timestamps"
+   },
+   "canonical_ie_err_at_matched_kcal": 0.0003144052391910179,
+   "ie_ref_ccsd_corr_kcal": -6.371204658437648,
+   "bug_s": 4863.6109180841595,
+   "bug_wall_s": {
+    "A": 1016.5489691216499,
+    "B": 1024.1519002877176,
+    "dimer": 2822.910048674792
+   },
+   "bug_rank": {
+    "A": 311,
+    "B": 310,
+    "dimer": 622
+   },
+   "bug_ie_err_kcal": -0.023356230969903358,
+   "bug_job": "loose_atz_1e-2_61724808",
+   "speedup_canonical_over_bug": 7.404530142808296
+  },
+  {
+   "basis": "aug-cc-pVTZ",
+   "tau": 0.003,
+   "canonical_matched_cycles": {
+    "dimer": 10,
+    "A": 9,
+    "B": 9
+   },
+   "canonical_matched_s": 37612.85364575032,
+   "canonical_full_s": 66556.35364598874,
+   "canonical_einsum": "pytblis",
+   "canonical_jobs": {
+    "dimer": "Grace 61731606",
+    "A": "Grace 61731607",
+    "B": "Grace 61731608"
+   },
+   "canonical_timing": {
+    "dimer": "timestamps",
+    "A": "timestamps",
+    "B": "timestamps"
+   },
+   "canonical_ie_err_at_matched_kcal": 0.00016875646237934916,
+   "ie_ref_ccsd_corr_kcal": -6.371204658437648,
+   "bug_s": 7991.800353059545,
+   "bug_wall_s": {
+    "A": 1585.9596399022266,
+    "B": 1449.445257179439,
+    "dimer": 4956.3954559778795
+   },
+   "bug_rank": {
+    "A": 569,
+    "B": 569,
+    "dimer": 1143
+   },
+   "bug_ie_err_kcal": -0.03256419101326813,
+   "bug_job": "loose_atz_3e-3_61724809",
+   "speedup_canonical_over_bug": 4.706430589366611
+  },
+  {
+   "basis": "aug-cc-pVQZ",
+   "tau": 0.01,
+   "canonical_matched_cycles": {
+    "dimer": 9,
+    "A": 9,
+    "B": 9
+   },
+   "canonical_matched_s": 450555.46640751325,
+   "canonical_full_s": 902393.543481484,
+   "canonical_einsum": "PySCF default einsum (no pytblis)",
+   "canonical_jobs": {
+    "dimer": "Grace 61559335",
+    "A": "Grace 61686611",
+    "B": "Grace 61686612"
+   },
+   "canonical_timing": {
+    "dimer": "uniform-cycle estimate",
+    "A": "timestamps",
+    "B": "timestamps"
+   },
+   "canonical_ie_err_at_matched_kcal": 0.0002645626228519049,
+   "ie_ref_ccsd_corr_kcal": -6.436617582482606,
+   "bug_s": 20480.965105516836,
+   "bug_wall_s": {
+    "A": 3364.4237500401214,
+    "B": 4831.9431413589045,
+    "dimer": 12284.59821411781
+   },
+   "bug_rank": {
+    "A": 363,
+    "B": 364,
+    "dimer": 728
+   },
+   "bug_ie_err_kcal": -0.3002450440181219,
+   "bug_job": "loose_aqz_1e-2_61724810",
+   "speedup_canonical_over_bug": 21.998741958021782
+  },
+  {
+   "basis": "aug-cc-pVQZ",
+   "tau": 0.003,
+   "canonical_matched_cycles": {
+    "dimer": 10,
+    "A": 9,
+    "B": 9
+   },
+   "canonical_matched_s": 470693.13052685396,
+   "canonical_full_s": 902393.543481484,
+   "canonical_einsum": "PySCF default einsum (no pytblis)",
+   "canonical_jobs": {
+    "dimer": "Grace 61559335",
+    "A": "Grace 61686611",
+    "B": "Grace 61686612"
+   },
+   "canonical_timing": {
+    "dimer": "uniform-cycle estimate",
+    "A": "timestamps",
+    "B": "timestamps"
+   },
+   "canonical_ie_err_at_matched_kcal": 0.00029892354831417833,
+   "ie_ref_ccsd_corr_kcal": -6.436617582482606,
+   "bug_s": 37619.29393688869,
+   "bug_wall_s": {
+    "A": 7114.482873606496,
+    "B": 7106.3413649639115,
+    "dimer": 23398.46969831828
+   },
+   "bug_rank": {
+    "A": 730,
+    "B": 730,
+    "dimer": 1467
+   },
+   "bug_ie_err_kcal": -0.021162167574187762,
+   "bug_job": "loose_aqz_3e-3_61724811",
+   "speedup_canonical_over_bug": 12.512013949982782
+  }
+ ]
+}

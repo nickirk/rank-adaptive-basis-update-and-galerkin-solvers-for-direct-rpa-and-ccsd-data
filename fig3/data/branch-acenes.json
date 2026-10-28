@@ -1,0 +1,90 @@
+{
+ "description": "Branch selection on the Song/Gong/Ye acene series (cc-pVDZ/cc-pVDZ-JKFIT, PBE, frozen core, tau=1e-4). Values READ FROM THE RUN ARTIFACTS at full precision, not transcribed -- an earlier version rounded them to 6 dp and drove two error points to exactly zero. Three regimes: physical branch (pentacene, hexacene); a solution exactly one RPA frequency below it (heptacene, octacene, nonacene); outright divergence (decacene).",
+ "source_paper": "arXiv:2508.11051 / J. Chem. Phys. 163, 161103 (2025)",
+ "systems": [
+  {
+   "name": "pentacene",
+   "rings": 5,
+   "nov": 15555,
+   "gap": 0.04349373022890178,
+   "drccd_status": "converged",
+   "drccd_Ec": -4.331177275385301,
+   "drccd_lam_max": 0.12786725576516975,
+   "ours_Ec": -4.331176829050373,
+   "ours_lam_max": 0.12786720300689594,
+   "ours_rank": 1911,
+   "exact_Ec": -4.331177279641693,
+   "omega_min": 0.06158109546506796
+  },
+  {
+   "name": "hexacene",
+   "rings": 6,
+   "nov": 21480,
+   "gap": 0.03075032254679616,
+   "drccd_status": "converged",
+   "drccd_Ec": -5.109488206521121,
+   "drccd_lam_max": 0.13967956231819842,
+   "ours_Ec": -5.109487587142508,
+   "ours_lam_max": 0.1396794801328485,
+   "ours_rank": 2243,
+   "exact_Ec": -5.109488169953572,
+   "omega_min": 0.04656046315098344
+  },
+  {
+   "name": "heptacene",
+   "rings": 7,
+   "nov": 28359,
+   "gap": 0.021298923703402278,
+   "drccd_status": "converged",
+   "drccd_Ec": -5.923382219349124,
+   "drccd_lam_max": 22.718523789217958,
+   "ours_Ec": -5.888359086730321,
+   "ours_lam_max": 0.15491687953471073,
+   "ours_rank": 2570,
+   "exact_Ec": -5.888359825341055,
+   "omega_min": 0.035022397451067576
+  },
+  {
+   "name": "octacene",
+   "rings": 8,
+   "nov": 36192,
+   "gap": 0.014092292508312676,
+   "drccd_status": "converged",
+   "drccd_Ec": -6.693488497992669,
+   "drccd_lam_max": 14.821789688206849,
+   "ours_Ec": -6.667675543448927,
+   "ours_lam_max": 0.17660865648520502,
+   "ours_rank": 2891,
+   "exact_Ec": -6.667676468857223,
+   "omega_min": 0.025812006361287415
+  },
+  {
+   "name": "nonacene",
+   "rings": 9,
+   "nov": 44979,
+   "gap": 0.008464288252397367,
+   "drccd_status": "max-iterations",
+   "drccd_Ec": -7.465419875062615,
+   "drccd_lam_max": 9.125512542593231,
+   "ours_Ec": -7.447287957210009,
+   "ours_lam_max": 0.21238378923821635,
+   "ours_rank": 3205,
+   "exact_Ec": -7.4472891061649875,
+   "omega_min": 0.018130432699666115
+  },
+  {
+   "name": "decacene",
+   "rings": 10,
+   "nov": 54720,
+   "gap": 0.003993319870658929,
+   "drccd_status": "diverged",
+   "drccd_Ec": -1.5861456446622307e+22,
+   "drccd_lam_max": 2.2583665202446586e+48,
+   "ours_Ec": -8.227342897449725,
+   "ours_lam_max": 0.28789359689740224,
+   "ours_rank": 3483,
+   "exact_Ec": -8.227344459254113,
+   "omega_min": 0.01126810716893002
+  }
+ ]
+}

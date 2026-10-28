@@ -1,0 +1,330 @@
+{
+ "description": "BUG-CCSD on the Hohenstein-Martinez water clusters, TZVP (jgauss-tzp1, spherical), frozen O 1s, PySCF default DF aux, tau = 3e-3, one H200. Timing codes: pytc 5acdbdc (5-15 waters), e85c833 (20-35). Reference: PySCF DF-RCCSD with the same basis, aux and frozen core. Receipts: pytc-working-docs workstreams/proj-low-scaling-ccsd/water-tzvp-series/.",
+ "clusters": [
+  {
+   "n_water": 5,
+   "nmo": 155,
+   "nocc_active": 20,
+   "naux": 890,
+   "nov": 2600,
+   "rank": 344,
+   "iterations": 13,
+   "e_corr": -1.1452768884973756,
+   "time_per_iteration_s": 0.7,
+   "solver_s": 100.3,
+   "code": "5acdbdc",
+   "peak_rss_gib": 3.7,
+   "pyscf_df_ccsd_e_corr": -1.1450390183746615
+  },
+  {
+   "n_water": 10,
+   "nmo": 310,
+   "nocc_active": 40,
+   "naux": 1780,
+   "nov": 10400,
+   "rank": 720,
+   "iterations": 15,
+   "e_corr": -2.3016971160136412,
+   "time_per_iteration_s": 7.9,
+   "solver_s": 217.1,
+   "code": "5acdbdc",
+   "peak_rss_gib": 9.8,
+   "pyscf_df_ccsd_e_corr": -2.3012766444012938
+  },
+  {
+   "n_water": 15,
+   "nmo": 465,
+   "nocc_active": 60,
+   "naux": 2670,
+   "nov": 23400,
+   "rank": 1086,
+   "iterations": 16,
+   "e_corr": -3.459300396998603,
+   "time_per_iteration_s": 42.5,
+   "solver_s": 732.5,
+   "code": "5acdbdc",
+   "peak_rss_gib": 20.7,
+   "pyscf_df_ccsd_e_corr": -3.4586662245179483
+  },
+  {
+   "n_water": 20,
+   "nmo": 620,
+   "nocc_active": 80,
+   "naux": 3560,
+   "nov": 41600,
+   "rank": 1435,
+   "iterations": 16,
+   "e_corr": -4.607156057444735,
+   "time_per_iteration_s": 106.6,
+   "solver_s": 1433.4,
+   "code": "e85c833",
+   "peak_rss_gib": 34.0,
+   "pyscf_df_ccsd_e_corr": -4.606305402844712
+  },
+  {
+   "n_water": 25,
+   "nmo": 775,
+   "nocc_active": 100,
+   "naux": 4450,
+   "nov": 65000,
+   "rank": 1801,
+   "iterations": 16,
+   "e_corr": -5.755533210513044,
+   "time_per_iteration_s": 340.0,
+   "solver_s": 4470.1,
+   "code": "e85c833",
+   "peak_rss_gib": 81.2,
+   "pyscf_df_ccsd_e_corr": -5.754514551998234,
+   "pyscf_df_ccsd_receipt": "Grace pi_zhu job 61408455 (2026-10-08/10), PySCF 2.11 dfccsd.RCCSD conv_tol 1e-9, lib.einsum via pytblis; 104903 s on 48 cores, peak RSS 287 GB"
+  },
+  {
+   "n_water": 30,
+   "nmo": 930,
+   "nocc_active": 120,
+   "naux": 5340,
+   "nov": 93600,
+   "rank": 2179,
+   "iterations": 17,
+   "e_corr": -6.908803277123174,
+   "time_per_iteration_s": 1101.3,
+   "solver_s": 16364.9,
+   "code": "e85c833",
+   "peak_rss_gib": 108.8,
+   "pyscf_df_ccsd_e_corr": -6.907499385297741,
+   "pyscf_df_ccsd_receipt": "Grace pi_zhu job 61408454 (2026-10-08/12), PySCF 2.11 dfccsd.RCCSD conv_tol 1e-9, lib.einsum via pytblis; 297153 s on 48 cores, peak RSS 299 GB"
+  },
+  {
+   "n_water": 35,
+   "nmo": 1085,
+   "nocc_active": 140,
+   "naux": 6230,
+   "nov": 127400,
+   "rank": 2520,
+   "iterations": 17,
+   "e_corr": -8.070612121302386,
+   "time_per_iteration_s": 2628.5,
+   "solver_s": 40668.8,
+   "code": "e85c833",
+   "peak_rss_gib": 176.7
+  }
+ ],
+ "rr_ccsd_digitized": {
+  "source": "Hohenstein & Martinez, JCP 155, 184110 (2021), Fig. 8 (water clusters, RR-CCSD/TZVP vs CCSD/TZVP). Digitized by eye from a 300 dpi render (pdftoppm), about +-40 in rank and +-0.005 in percent error. Not authors' data.",
+  "n_water": [
+   5,
+   10,
+   15,
+   20,
+   25,
+   30,
+   35
+  ],
+  "rank": {
+   "MP3 1e-3": [
+    270,
+    540,
+    830,
+    1100,
+    1370,
+    1650,
+    1920
+   ],
+   "MP3 1e-4": [
+    540,
+    1150,
+    1740,
+    2280,
+    2860,
+    3530,
+    4050
+   ],
+   "MP2 1e-4": [
+    370,
+    630,
+    860,
+    1100,
+    1330,
+    1440,
+    1700
+   ],
+   "MP2 1e-5": [
+    540,
+    1040,
+    1460,
+    1890,
+    2300,
+    2650,
+    3050
+   ],
+   "MP2 1e-6": [
+    730,
+    1510,
+    2190,
+    2800,
+    3420,
+    4070,
+    4600
+   ]
+  },
+  "percent_error": {
+   "MP3 1e-3": [
+    0.17,
+    0.172,
+    0.171,
+    0.17,
+    0.169,
+    0.166,
+    0.166
+   ],
+   "MP3 1e-4": [
+    0.008,
+    0.01,
+    0.011,
+    0.011,
+    0.01,
+    0.009,
+    0.01
+   ],
+   "MP2 1e-4": [
+    0.421,
+    0.425,
+    0.422,
+    0.438,
+    0.452,
+    0.45,
+    0.451
+   ],
+   "MP2 1e-5": [
+    0.333,
+    0.378,
+    0.393,
+    0.394,
+    0.402,
+    0.411,
+    0.407
+   ],
+   "MP2 1e-6": [
+    0.118,
+    0.23,
+    0.268,
+    0.281,
+    0.293,
+    0.326,
+    0.32
+   ]
+  },
+  "time_per_iteration_s": {
+   "MP2 1e-4": [
+    1.1,
+    4.7,
+    17.8,
+    61.7,
+    175.6,
+    438.5,
+    1074.5
+   ],
+   "MP2 1e-5": [
+    1.1,
+    6.3,
+    27.6,
+    92.1,
+    260.8,
+    669.6,
+    1573.6
+   ],
+   "MP2 1e-6": [
+    1.4,
+    8.5,
+    41.0,
+    147.0,
+    407.0,
+    927.0,
+    2143.0
+   ],
+   "MP3 1e-3": [
+    2.2,
+    11.1,
+    37.2,
+    96.1,
+    237.5,
+    535.1,
+    1156.5
+   ],
+   "MP3 1e-4": [
+    2.6,
+    16.7,
+    48.9,
+    156.7,
+    373.4,
+    871.2,
+    1938.4
+   ],
+   "canonical CCSD": [
+    0.9,
+    8.3,
+    42.7,
+    150.2,
+    456.7,
+    1316.3,
+    3411.7
+   ]
+  },
+  "time_source": "One iteration on 8 V100 GPUs. MP2 1e-6 total from Fig. 3 (log axes); the other settings are t(MP2 1e-6) * speedup(MP2 1e-6) / speedup(setting) using Fig. 5; canonical CCSD = t(MP2 1e-6) * speedup(MP2 1e-6). Cross-check against Fig. 1 (linear axes) at 35 waters: MP2 1e-4 1100, 1e-5 1610, 1e-6 2160 s. Digitized by eye, about +-10%.",
+  "fig5_speedup_vs_ccsd": {
+   "MP2 1e-4": [
+    0.873,
+    1.76,
+    2.403,
+    2.436,
+    2.6,
+    3.002,
+    3.175
+   ],
+   "MP2 1e-5": [
+    0.815,
+    1.329,
+    1.544,
+    1.631,
+    1.751,
+    1.966,
+    2.168
+   ],
+   "MP2 1e-6": [
+    0.671,
+    0.978,
+    1.041,
+    1.022,
+    1.122,
+    1.42,
+    1.592
+   ],
+   "MP3 1e-3": [
+    0.427,
+    0.748,
+    1.146,
+    1.564,
+    1.923,
+    2.46,
+    2.95
+   ],
+   "MP3 1e-4": [
+    0.36,
+    0.499,
+    0.873,
+    0.959,
+    1.223,
+    1.511,
+    1.76
+   ]
+  },
+  "fig3_total_iteration_mp2_1e-6_s": [
+   1.38,
+   8.5,
+   41,
+   147,
+   407,
+   927,
+   2143
+  ]
+ }
+}

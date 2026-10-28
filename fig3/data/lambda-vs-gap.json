@@ -1,0 +1,77 @@
+{
+ "description": "lambda_max(T^dag T) vs mean-field (HOMO-LUMO) gap. cc-pVDZ, PBE, frozen core, tau=1e-4. omega_1 is the lowest RPA excitation from the exact frequency-form diagonalisation. IMPORTANT: the tight correlation holds WITHIN the acene series (R^2=0.99); the lithium clusters lie systematically above it and show no internal gap trend, so this is a family-specific trend and NOT a universal function of the gap (all 9 -> R^2=0.64).",
+ "systems": [
+  {
+   "name": "pentacene",
+   "gap": 0.0435,
+   "nov": 15555,
+   "omega_1": 0.061581,
+   "lam_max": 0.1279,
+   "family": "acene"
+  },
+  {
+   "name": "hexacene",
+   "gap": 0.0308,
+   "nov": 21480,
+   "omega_1": 0.04656,
+   "lam_max": 0.1397,
+   "family": "acene"
+  },
+  {
+   "name": "heptacene",
+   "gap": 0.0213,
+   "nov": 28359,
+   "omega_1": 0.035022,
+   "lam_max": 0.1549,
+   "family": "acene"
+  },
+  {
+   "name": "octacene",
+   "gap": 0.0141,
+   "nov": 36192,
+   "omega_1": 0.025812,
+   "lam_max": 0.1766,
+   "family": "acene"
+  },
+  {
+   "name": "nonacene",
+   "gap": 0.0085,
+   "nov": 44979,
+   "omega_1": 0.01813,
+   "lam_max": 0.2124,
+   "family": "acene"
+  },
+  {
+   "name": "decacene",
+   "gap": 0.004,
+   "nov": 54720,
+   "omega_1": 0.011268,
+   "lam_max": 0.2879,
+   "family": "acene"
+  },
+  {
+   "name": "Li30",
+   "gap": 0.006372,
+   "nov": 5625,
+   "omega_1": 0.009067,
+   "lam_max": 0.2825,
+   "family": "Li"
+  },
+  {
+   "name": "Li40",
+   "gap": 0.0157,
+   "nov": 10000,
+   "omega_1": 0.017383,
+   "lam_max": 0.3216,
+   "family": "Li"
+  },
+  {
+   "name": "Li50",
+   "gap": 0.0077,
+   "nov": 15625,
+   "omega_1": 0.009328,
+   "lam_max": 0.3463,
+   "family": "Li"
+  }
+ ]
+}
