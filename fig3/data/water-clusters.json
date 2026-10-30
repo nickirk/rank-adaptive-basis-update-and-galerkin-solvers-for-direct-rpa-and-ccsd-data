@@ -141,7 +141,12 @@
    "fcdmft_e_corr_nw60": -17.721711320662255,
    "geometry_sha256": "05d481d433a50bd9caf0461461b2a927b6c72161d5ca50f16115c30d1f98ee52",
    "bug_job": "Grace 61414990",
-   "fcdmft_job": "Grace 61404895"
+   "fcdmft_job": "Grace 61404895",
+   "fcdmft_wall_s": {
+    "40": 1828.7683155555278,
+    "60": 2744.2492055641487
+   },
+   "fcdmft_scf_s": 724.1992591051385
   },
   {
    "n_water": 100,
@@ -166,7 +171,12 @@
     "device": "one H200 (host-backed), gpu4pyscf 1.8.1 inputs",
     "job": "Bouchet 30088713",
     "note": "an earlier repeat of the same input (Bouchet 30069156) took 15890 s; node-to-node variance"
-   }
+   },
+   "fcdmft_wall_s": {
+    "40": 6505.936947783921,
+    "60": 9840.491635586019
+   },
+   "fcdmft_scf_s": 3270.8606287760194
   },
   {
    "n_water": 130,
@@ -184,7 +194,12 @@
    "fcdmft_e_corr_nw40": -30.76081278554098,
    "fcdmft_e_corr_nw60": -30.760812907288567,
    "fcdmft_job": "Grace 61558905",
-   "fcdmft_rhf_energy": -9884.253097847708
+   "fcdmft_rhf_energy": -9884.253097847708,
+   "fcdmft_wall_s": {
+    "40": 15354.742008799687,
+    "60": 20761.82267755363
+   },
+   "fcdmft_scf_s": 8915.046273042448
   }
  ],
  "spc_description": "Larger clusters (task #182): nearest-neighbour spheres cut from the GROMACS spc216.gro equilibrated SPC water box (300 K, box replicated 3x3x3), same basis, auxiliary basis, all-electron treatment and tau = 1e-4 as the Martinez clusters; fcdmft Gauss-Legendre reference (40 and 60 points). Geometries: pytc-working-docs scripts/proj-low-scaling-ccsd/water_large/water_{75,100}.xyz. (H2O)130 (task #190): SCF and DF factors from gpu4pyscf on one H200, solver on one B200; fcdmft reference on Grace with its own CPU DF-RHF (E_RHF agrees with the GPU SCF to 2e-10 Ha); geometry water_130.xyz.",
@@ -231,5 +246,6 @@
     "node": "gpu_h200 a1124u02n01, 600 GB host"
    }
   ]
- }
+ },
+ "fcdmft_timing_note": "fcdmft_wall_s = dRPA frequency-integration wall time per grid, SCF excluded (fcdmft_scf_s separate), one Grace node, 48 threads; from the job JSON records in c182water_fcdmft/run. The 130-water run uses out-of-core integrals."
 }

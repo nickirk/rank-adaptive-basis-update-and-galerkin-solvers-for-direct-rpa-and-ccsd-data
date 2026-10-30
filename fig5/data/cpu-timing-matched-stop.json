@@ -16,7 +16,9 @@
    "bug_rank": 344,
    "bug_e_corr": -1.1452768884973752,
    "bug_job": "Grace 61724800",
-   "ratio_bug_over_canonical": 3.3123152175469546
+   "ratio_bug_over_canonical": 3.3123152175469546,
+   "canonical_peak_rss_gib": 2.7,
+   "bug_peak_rss_gib": 6.8
   },
   {
    "n_water": 10,
@@ -32,7 +34,9 @@
    "bug_rank": 720,
    "bug_e_corr": -2.301697116013641,
    "bug_job": "Grace 61724801",
-   "ratio_bug_over_canonical": 2.2995573035249692
+   "ratio_bug_over_canonical": 2.2995573035249692,
+   "canonical_peak_rss_gib": 31.7,
+   "bug_peak_rss_gib": 18.4
   },
   {
    "n_water": 15,
@@ -48,7 +52,9 @@
    "bug_rank": 1086,
    "bug_e_corr": -3.459300396998598,
    "bug_job": "Grace 61724802",
-   "ratio_bug_over_canonical": 1.649212646763977
+   "ratio_bug_over_canonical": 1.649212646763977,
+   "canonical_peak_rss_gib": 153.6,
+   "bug_peak_rss_gib": 38.0
   },
   {
    "n_water": 20,
@@ -64,7 +70,9 @@
    "bug_rank": 1435,
    "bug_e_corr": -4.607156057445171,
    "bug_job": "Grace 61724803",
-   "ratio_bug_over_canonical": 1.4362163332213649
+   "ratio_bug_over_canonical": 1.4362163332213649,
+   "canonical_peak_rss_gib": 465.5,
+   "bug_peak_rss_gib": 63.1
   },
   {
    "n_water": 25,
@@ -80,7 +88,9 @@
    "bug_rank": 1801,
    "bug_e_corr": -5.755533210513036,
    "bug_job": "Grace 61724804",
-   "ratio_bug_over_canonical": 1.0887823056048918
+   "ratio_bug_over_canonical": 1.0887823056048918,
+   "canonical_peak_rss_gib": 478.2,
+   "bug_peak_rss_gib": 116.8
   },
   {
    "n_water": 30,
@@ -96,7 +106,9 @@
    "bug_rank": 2179,
    "bug_e_corr": -6.908803277123481,
    "bug_job": "Grace 61724805",
-   "ratio_bug_over_canonical": 1.0428979133951182
+   "ratio_bug_over_canonical": 1.0428979133951182,
+   "canonical_peak_rss_gib": 478.2,
+   "bug_peak_rss_gib": 177.0
   }
  ],
  "loglog_fits": {
@@ -169,8 +181,10 @@
     363987.2609317963
    ],
    "canonical_extrapolation": "N_15_30 log-log fit of canonical_matched_s (exponent 5.353 +- 0.087); canonical 35-water run Grace 61818275 OOM in its first CCSD iteration",
-   "ratio_bug_over_canonical_extrapolated": 0.8840088835920128
+   "ratio_bug_over_canonical_extrapolated": 0.8840088835920128,
+   "bug_peak_rss_gib_slurm": 290.5
   }
  ],
- "bug_only_note": "BUG-only clusters beyond the measured canonical series; canonical values there are fit extrapolations, never measurements (Ke 185c86e8, option c)."
+ "bug_only_note": "BUG-only clusters beyond the measured canonical series; canonical values there are fit extrapolations, never measurements (Ke 185c86e8, option c).",
+ "peak_rss_note": "Peak RSS = Slurm sacct MaxRSS of the .batch step (queried 2026-10-30). Canonical values from 20 waters on are limited by the 480G allocation (PySCF fills max_memory). bug_peak_rss_gib on the 35-water row is the in-process peak; bug_peak_rss_gib_slurm the sacct value."
 }
