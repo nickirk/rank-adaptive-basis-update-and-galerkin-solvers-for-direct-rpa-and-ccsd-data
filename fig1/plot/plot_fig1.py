@@ -68,9 +68,9 @@ def panel_geom(ax, x0, y0, sc):
 def panel_a(ax):
     """One BUG iteration as graphics with one-word steps; the equations live in Sec. II.
     The augment step is expanded in place to show how W is obtained."""
-    D = 2.75                                         # width added by the expanded augment step
+    D = 3.75                                         # width added by the expanded augment step
     ax.set_xlim(0, 15.6 + D)
-    ax.set_ylim(-0.5, 4.9)
+    ax.set_ylim(-0.3, 4.9)
     ax.set_axis_off()
     H, y0, wr, ww = 2.7, 0.75, 0.75, 0.82          # pair height, baseline, rank width, new width
     ym = y0 + H / 2
@@ -94,13 +94,14 @@ def panel_a(ax):
     # current amplitude T = U S U^T
     ubox(0.2, wr, "$r$")
     sbox(1.05, wr)
-    ax.text(0.95, y0 - 0.25, r"$T_2=USU^{\mathsf{T}}$", ha="center", va="top", fontsize=9.5)
+    ax.text(0.1, y0 - 0.2, r"$T_2=USU^{\mathsf{T}}$", ha="left", va="top", fontsize=9.5)
 
     # augment, expanded: R(T_2)U = (part in span(U)) + W
-    # (Ke 2026-11-12: no box; a full "augment" arrow leads into the geometry)
-    step(2.0, 3.2, "augment")
+    # (Ke 2026-11-12: no box; the residual arrow leads into the geometry, and "augment" labels
+    # the step that appends W_sel to U)
+    step(2.0, 3.2, "residual")
     panel_geom(ax, 4.25, ym - 0.77, 0.95)
-    arrow(ax, (5.85, ym), (3.6 + D, ym))
+    step(5.85, 3.6 + D, "augment")
 
     x2 = 3.75 + D
     box(ax, x2, y0, wr, H, OURS)
@@ -125,7 +126,7 @@ def panel_a(ax):
                 box(ax, x3 + p * g, yc + 2 * k - (q + 1) * g, g, g, OURS, ec="none", lw=0, alpha=a)
     box(ax, x3, yc, 2 * k, 2 * k, "none")
     ax.text(x3 + k, yc + 2 * k + 0.12, "$Y$", ha="center", va="bottom", fontsize=10)
-    ax.text(x3 + k, y0 - 0.15, "solve projected\namplitude equations\n(MP2, dRPA, CCSD)", ha="center", va="top",
+    ax.text(x3 + k, yc - 0.12, "solve projected\namplitude equations\n(MP2, dRPA, CCSD)", ha="center", va="top",
             fontsize=8, linespacing=1.15)
 
     # eigen-truncation of the core
@@ -157,7 +158,7 @@ def panel_a(ax):
 
 def main():
     # One full-width figure; the augment step carries the residual geometry (Tianyu, 2026-11-12).
-    schematic = plt.figure(figsize=(7.0, 2.1))
+    schematic = plt.figure(figsize=(7.0, 2.0))
     ax_a = schematic.add_axes([0.0, 0.0, 1.0, 1.0])
     panel_a(ax_a)
     schematic.savefig(ROOT / "fig1.pdf")
