@@ -1,7 +1,8 @@
 """Fig. 2: (a) exact and retained dRPA spectrum of (H2O)5; (b) BUG and rank-matched
-exact spectral-truncation energy errors for direct MP2, dRPA, full MP2 and CCSD.
+exact spectral-truncation energy errors for dRPA and CCSD.
+Also writes figS1.pdf (Supplementary Fig. S1): panel (b) for direct MP2, dRPA, full MP2 and CCSD.
 
-Run: python fig2/plot/plot_fig2.py  ->  fig2/fig2.pdf
+Run: python fig2/plot/plot_fig2.py  ->  fig2/fig2.pdf, fig2/figS1.pdf
 """
 import json
 from pathlib import Path
@@ -56,7 +57,11 @@ def panel_b(ax, d):
     ax.legend(frameon=False, loc="upper right", handlelength=1.2)   # empty corner, clear of the shaded retained modes
 
 
-def panel_energy(ax, benchmark, full):
+ALL_SERIES = ("direct MP2", "dRPA", "full MP2", "CCSD")
+MAIN_SERIES = ("dRPA", "CCSD")       # main text discusses dRPA and CCSD only (Ke, 2026-11-12)
+
+
+def panel_energy(ax, benchmark, full, series=ALL_SERIES):
     ratios = []
     for rows, color, marker, label, bug_key, eig_key in (
         (benchmark["mp2"], OURS, "o", "direct MP2", "dE_bug", "dE_eig"),
@@ -64,6 +69,8 @@ def panel_energy(ax, benchmark, full):
         (full["mp2_full"], "#3a9a5b", "^", "full MP2", "dE_full_bug", "dE_full_eig"),
         (full["ccsd"], "#8a4fbf", "D", "CCSD", "dE_bug", "dE_eig"),
     ):
+        if label not in series:
+            continue
         tau = np.array([row["tau"] for row in rows])
         exact = np.abs([row[eig_key] for row in rows])
         bug = np.abs([row[bug_key] for row in rows])
@@ -73,7 +80,8 @@ def panel_energy(ax, benchmark, full):
         ax.loglog(tau, bug, marker, color=color, ms=4, label=label)
         if label != "full MP2":                      # the series that follow tau^2 (main text)
             ratios.extend(np.log(bug / tau ** 2))
-    # Guide to the eye (Ke, Overleaf 10-28): tau^2 through 3x the median |dE|/tau^2 of direct MP2, dRPA and CCSD.
+    # Guide to the eye (Ke, Overleaf 10-28): tau^2 through 3x the median |dE|/tau^2 of the plotted
+    # series that follow tau^2 (direct MP2, dRPA, CCSD; full MP2 excluded).
     grid = np.geomspace(5e-2, 6e-5, 50)
     ax.loglog(grid, 3 * np.exp(np.median(ratios)) * grid ** 2, color="#8c8b84", lw=0.9, ls=":",
                        label=r"$\propto\tau^2$")
@@ -114,7 +122,7 @@ def main():
     ax_spectrum = comparison.add_subplot(bottom[0, 0])
     ax_energy = comparison.add_subplot(bottom[0, 1])
     panel_b(ax_spectrum, d)
-    panel_energy(ax_energy, benchmark, full)
+    panel_energy(ax_energy, benchmark, full, MAIN_SERIES)
     ax_energy.set_xlim(7e-2, 6e-5)
     # Decade labels only, unrotated, so the side-by-side row stays short.
     ax_energy.xaxis.set_major_locator(matplotlib.ticker.FixedLocator([1e-2, 1e-3, 1e-4]))
@@ -130,6 +138,16 @@ def main():
         comparison.text(left, 0.99, label, fontweight="bold", fontsize=10, va="top", ha="left")
 
     comparison.savefig(ROOT / "fig2.pdf")
+
+    # Supplementary Fig. S1: the four-method comparison shown in Fig. 2(b) before 2026-11-12.
+    allfig = plt.figure(figsize=(3.4, 2.6), constrained_layout=True)
+    ax_all = allfig.add_subplot(1, 1, 1)
+    panel_energy(ax_all, benchmark, full, ALL_SERIES)
+    ax_all.set_xlim(7e-2, 6e-5)
+    ax_all.xaxis.set_major_locator(matplotlib.ticker.FixedLocator([1e-2, 1e-3, 1e-4]))
+    ax_all.xaxis.set_minor_locator(matplotlib.ticker.LogLocator(base=10, subs=np.arange(2, 10), numticks=12))
+    ax_all.xaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
+    allfig.savefig(ROOT / "figS1.pdf")
 
 
 if __name__ == "__main__":

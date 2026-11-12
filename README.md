@@ -15,6 +15,9 @@ contain the cluster paths and environments of the original runs; adjust these be
 Drawing only, no data.
 
 ## Fig. 2 — comparison with exact spectral truncation, (H2O)5, cc-pVDZ
+Panel (b) shows dRPA and CCSD. The same plot script also writes `fig2/figS1.pdf`, Supplementary Fig. S1,
+which adds direct and full MP2 from the same data.
+
 | data | run |
 |---|---|
 | `bug_schematic_water5.json` (spectrum) | `bug_schematic_data.py` (pytc 45f1bf9) |
