@@ -10,7 +10,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
-from matplotlib.patches import FancyArrowPatch, FancyBboxPatch, Rectangle
+from matplotlib.patches import FancyArrowPatch, Rectangle
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
@@ -68,7 +68,7 @@ def panel_geom(ax, x0, y0, sc):
 def panel_a(ax):
     """One BUG iteration as graphics with one-word steps; the equations live in Sec. II.
     The augment step is expanded in place to show how W is obtained."""
-    D = 1.9                                          # width added by the expanded augment step
+    D = 2.75                                         # width added by the expanded augment step
     ax.set_xlim(0, 15.6 + D)
     ax.set_ylim(-0.5, 4.9)
     ax.set_axis_off()
@@ -97,13 +97,10 @@ def panel_a(ax):
     ax.text(0.95, y0 - 0.25, r"$T_2=USU^{\mathsf{T}}$", ha="center", va="top", fontsize=9.5)
 
     # augment, expanded: R(T_2)U = (part in span(U)) + W
-    bx0, bx1, bh = 2.2, 2.2 + 2.75, 2.3
-    ax.add_patch(FancyBboxPatch((bx0, ym - bh / 2), bx1 - bx0, bh, boxstyle="round,pad=0,rounding_size=0.15",
-                                fc="none", ec="#8c8b84", lw=0.7, ls="--"))
-    ax.text((bx0 + bx1) / 2, ym + bh / 2 + 0.1, "augment", ha="center", va="bottom", fontsize=8)
-    arrow(ax, (2.0, ym), (bx0, ym))
-    panel_geom(ax, bx0 + 1.05, ym - bh / 2 + 0.38, 0.95)
-    arrow(ax, (bx1, ym), (3.6 + D, ym))
+    # (Ke 2026-11-12: no box; a full "augment" arrow leads into the geometry)
+    step(2.0, 3.2, "augment")
+    panel_geom(ax, 4.25, ym - 0.77, 0.95)
+    arrow(ax, (5.85, ym), (3.6 + D, ym))
 
     x2 = 3.75 + D
     box(ax, x2, y0, wr, H, OURS)
