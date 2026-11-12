@@ -72,7 +72,7 @@ def panel_a(ax):
     ax.set_xlim(0, 15.6 + D)
     ax.set_ylim(-0.5, 4.9)
     ax.set_axis_off()
-    H, y0, wr, ww = 2.7, 0.75, 0.75, 0.65          # pair height, baseline, rank width, new width
+    H, y0, wr, ww = 2.7, 0.75, 0.75, 0.82          # pair height, baseline, rank width, new width
     ym = y0 + H / 2
 
     def ubox(x, w, top):
@@ -106,13 +106,13 @@ def panel_a(ax):
     box(ax, x2, y0, wr, H, OURS)
     box(ax, x2 + wr, y0, ww, H, NEW)
     ax.text(x2 + wr / 2, ym, "$U$", ha="center", va="center", color="white", fontsize=10)
-    ax.text(x2 + wr + ww / 2, ym, "$W$", ha="center", va="center", color="white", fontsize=10)
+    ax.text(x2 + wr + ww / 2, ym, r"$W_{\mathrm{sel}}$", ha="center", va="center", color="white", fontsize=8.5)
     ax.annotate("", (x2, y0 + H + 0.12), (x2 + wr + ww, y0 + H + 0.12),
                 arrowprops=dict(arrowstyle="<->", lw=0.6, color=INK, shrinkA=0, shrinkB=0))
     ax.text(x2 + (wr + ww) / 2, y0 + H + 0.2, "$k$", ha="center", va="bottom", fontsize=8.5)
 
     # Galerkin core in the enlarged basis
-    step(5.35 + D, 6.95 + D, "project")
+    step(5.45 + D, 6.95 + D, "project")
     k = 0.75
     x3, yc = 7.15 + D, ym - k
     rng = np.random.default_rng(3)
@@ -125,7 +125,8 @@ def panel_a(ax):
                 box(ax, x3 + p * g, yc + 2 * k - (q + 1) * g, g, g, OURS, ec="none", lw=0, alpha=a)
     box(ax, x3, yc, 2 * k, 2 * k, "none")
     ax.text(x3 + k, yc + 2 * k + 0.12, "$Y$", ha="center", va="bottom", fontsize=10)
-    ax.text(x3 + k, y0 - 0.25, "MP2, dRPA, CCSD", ha="center", va="top", fontsize=8)
+    ax.text(x3 + k, y0 - 0.15, "solve projected\namplitude equations\n(MP2, dRPA, CCSD)", ha="center", va="top",
+            fontsize=8, linespacing=1.15)
 
     # eigen-truncation of the core
     step(8.85 + D, 10.45 + D, "truncate")
