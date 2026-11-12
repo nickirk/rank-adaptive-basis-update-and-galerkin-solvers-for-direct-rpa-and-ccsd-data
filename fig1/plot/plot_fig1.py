@@ -42,15 +42,15 @@ def arrow(ax, p, q, rad=0.0, lw=1.0):
 def panel_geom(ax, x0, y0, sc):
     """Augment step (Ke via Tianyu, 2026-11-12): the residual action R(T_2)U splits into a
     part inside span(U), absorbed by the core Y, and the part W outside it, which augments
-    the basis. Drawn in place, scaled by sc with its origin at (x0, y0); no span(U') plane."""
+    the basis. Drawn in place, scaled by sc with its origin at (x0, y0); only R(T_2)U and W are labelled
+    (Ke, 2026-11-12), the caption names span(U) and Y."""
     P = lambda v: np.array([x0 + sc * (v[0] + 0.55 * v[1]), y0 + sc * (0.38 * v[1] + v[2])])
     ex, ey, ez = np.eye(3)
-    c = [P(a * ex + b * ey) for a, b in ((-1.25, -1.0), (1.25, -1.0), (1.25, 1.0), (-1.25, 1.0))]
-    ax.add_patch(plt.Polygon(c, closed=True, fc=OURS, alpha=0.13, ec=OURS, lw=0.8))
-    ax.text(*P(-0.75 * ex - 1.0 * ey), r"span$(U)$", ha="center", va="top", fontsize=8.5)
+    c = [P(a * ex + b * ey) for a, b in ((-0.6, -0.7), (1.2, -0.7), (1.2, 0.7), (-0.6, 0.7))]
+    ax.add_patch(plt.Polygon(c, closed=True, fc=OURS, alpha=0.13, ec=OURS, lw=0.8))   # span(U)
     o = np.zeros(3)
-    pin = 0.9 * ex + 0.55 * ey                                     # in-span part
-    pw = 1.3 * ez                                                  # out-of-span part W
+    pin = 0.85 * ex + 0.45 * ey                                    # in-span part, to the core Y
+    pw = 1.2 * ez                                                  # out-of-span part W
     tip = pin + pw                                                 # R(T_2)U
     for a, b in ((pin, tip), (pw, tip)):
         ax.plot(*zip(P(a), P(b)), color=INK, lw=0.7, ls=":")
@@ -63,13 +63,12 @@ def panel_geom(ax, x0, y0, sc):
     vec(o, pin, OURS)
     ax.text(*(P(tip) + [0.05, 0.08]), r"$R(T_2)U$", ha="center", va="bottom", fontsize=9)
     ax.text(*(P(pw) + [-0.1, 0.0]), r"$W$", ha="right", va="center", fontsize=9)
-    ax.text(*(P(pin) + [0.08, -0.06]), r"$\to Y$", ha="left", va="top", fontsize=9)
 
 
 def panel_a(ax):
     """One BUG iteration as graphics with one-word steps; the equations live in Sec. II.
     The augment step is expanded in place to show how W is obtained."""
-    D = 3.0                                          # width added by the expanded augment step
+    D = 1.9                                          # width added by the expanded augment step
     ax.set_xlim(0, 15.6 + D)
     ax.set_ylim(-0.5, 4.9)
     ax.set_axis_off()
@@ -98,12 +97,12 @@ def panel_a(ax):
     ax.text(0.95, y0 - 0.25, r"$T_2=USU^{\mathsf{T}}$", ha="center", va="top", fontsize=9.5)
 
     # augment, expanded: R(T_2)U = (part in span(U)) + W
-    bx0, bx1 = 2.2, 2.2 + 3.85
-    ax.add_patch(FancyBboxPatch((bx0, y0 - 0.1), bx1 - bx0, H + 0.2, boxstyle="round,pad=0,rounding_size=0.15",
+    bx0, bx1, bh = 2.2, 2.2 + 2.75, 2.3
+    ax.add_patch(FancyBboxPatch((bx0, ym - bh / 2), bx1 - bx0, bh, boxstyle="round,pad=0,rounding_size=0.15",
                                 fc="none", ec="#8c8b84", lw=0.7, ls="--"))
-    ax.text((bx0 + bx1) / 2, y0 + H + 0.2, "augment", ha="center", va="bottom", fontsize=8)
+    ax.text((bx0 + bx1) / 2, ym + bh / 2 + 0.1, "augment", ha="center", va="bottom", fontsize=8)
     arrow(ax, (2.0, ym), (bx0, ym))
-    panel_geom(ax, (bx0 + bx1) / 2 - 0.15, y0 + 0.7, 0.95)
+    panel_geom(ax, bx0 + 1.05, ym - bh / 2 + 0.38, 0.95)
     arrow(ax, (bx1, ym), (3.6 + D, ym))
 
     x2 = 3.75 + D
