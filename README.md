@@ -35,7 +35,7 @@ Geometry: `run/manifest_water_martinez.json`. All three ran on a workstation.
 | alkane reference: `alkane-fcdmft-reference.json` | `run/alkanes/alkane_fcdmft_ref.py` + `alkane_ref.sbatch` |
 | (c) water 5–50: `water-clusters.json` | `run/water/`: `parse_martinez_waters.py`, `water_stage.py`, `rpa_jax_arms_driver.py` via `submit_water_ladder.sbatch`; references `fcdmft_water_rpa.py` + `submit_fcdmft_ref.sbatch` |
 | (c), (d) water 75/100/130 (SPC) | `run/water/`: `make_water_clusters.py` + `spc216.gro` → `water_*.xyz`; `bug_rpa_water.py`, `gpu_inputs.py`; cards `scratch75.sbatch`, `scratch100_cpu.sbatch`, `w130_gpu_inputs.sbatch`, `w130_bouchet_solve.sbatch`; references `water_fcdmft_ref.py` + `.sbatch` |
-| (d) H200 host-backed timings (`h200_host_backed_timing`) | `run/water/w_h200_timing.sbatch` with `gpu_inputs.py`, `bug_rpa_water.py` (pytc 19af7f2) |
+| (d) H200 host-backed timings (`h200_host_backed_timing`) | `run/water/w_h200_timing.sbatch` (50, 75, 100 waters) and `run/water/w130_h200_timing.sbatch` (130 waters: 6 CPU threads, host buffers on node-local NVMe) with `gpu_inputs.py`, `bug_rpa_water.py` (pytc 19af7f2) |
 
 The alkane C70–C130 receipts record a driver hash that differs from the archived `rpa_jax_arms_driver.py`; the card
 hash matches.

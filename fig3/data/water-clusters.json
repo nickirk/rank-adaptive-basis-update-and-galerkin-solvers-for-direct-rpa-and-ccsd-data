@@ -204,7 +204,7 @@
  ],
  "spc_description": "Larger clusters (task #182): nearest-neighbour spheres cut from the GROMACS spc216.gro equilibrated SPC water box (300 K, box replicated 3x3x3), same basis, auxiliary basis, all-electron treatment and tau = 1e-4 as the Martinez clusters; fcdmft Gauss-Legendre reference (40 and 60 points). Geometries: pytc-working-docs scripts/proj-low-scaling-ccsd/water_large/water_{75,100}.xyz. (H2O)130 (task #190): SCF and DF factors from gpu4pyscf on one H200, solver on one B200; fcdmft reference on Grace with its own CPU DF-RHF (E_RHF agrees with the GPU SCF to 2e-10 Ha); geometry water_130.xyz.",
  "h200_host_backed_timing": {
-  "description": "BUG-dRPA solver wall time on one H200 with the host-backed data path of the alkane timing panel (block_rows 8192, 8 CPU threads, pytc 19af7f2), cc-pVDZ/cc-pVDZ-JKFIT, all electrons, tau 1e-4, aug_k 0.35 (residual). Inputs from gpu4pyscf 1.8.1. SCF and DF factor time excluded. The (H2O)100 row is the run on a gpu_h200 node; an earlier repeat on the gpu_devel node (Bouchet 30069156, 250 GB host cap, peak RSS 245 GiB) took 15890 s and is excluded as host-memory limited. (H2O)130 on H200 is pending (a 600 GB-cap attempt, 30043132, failed at its memory limit).",
+  "description": "BUG-dRPA solver wall time on one H200 with the host-backed data path of the alkane timing panel (block_rows 8192, 8 CPU threads, pytc 19af7f2), cc-pVDZ/cc-pVDZ-JKFIT, all electrons, tau 1e-4, aug_k 0.35 (residual). Inputs from gpu4pyscf 1.8.1. SCF and DF factor time excluded. The (H2O)100 row is the run on a gpu_h200 node; an earlier repeat on the gpu_devel node (Bouchet 30069156, 250 GB host cap, peak RSS 245 GiB) took 15890 s and is excluded as host-memory limited. The (H2O)130 row (Bouchet 33021310) had 6 CPU threads, the gpu_h200 limit per GPU since 2026-11-04, and kept its host buffers on node-local NVMe instead of /tmp; the solver averaged 0.8 of a core in this run and in the 8-thread (H2O)100 run (sacct TotalCPU/Elapsed). Its energy and rank equal those of the B200 run in spc_clusters (Bouchet 29781246, 17975 s), which the H200 row replaces in the timing panel. Peak host memory was 583 GiB of the 600 GB allocation. Two earlier (H2O)130 attempts (30043132, 30856229) stopped with SIGBUS while their host buffers were on the 400 GB /tmp partition of the node.",
   "rows": [
    {
     "n_water": 50,
@@ -244,6 +244,19 @@
     "device_peak_bytes": 25250325248,
     "job": "Bouchet 30088713",
     "node": "gpu_h200 a1124u02n01, 600 GB host"
+   },
+   {
+    "n_water": 130,
+    "geometry": "SPC sphere water_130.xyz",
+    "geometry_sha256": "2c92c2f7b13a97a6d5ad7962dce6cd5043eef51957e6cc0ee95890afd6ebdb5e",
+    "solver_wall_s": 20027.505666736513,
+    "iterations": 29,
+    "rank": 13099,
+    "bug_e_corr": -30.76080845379698,
+    "peak_rss_gib": 582.6502952575684,
+    "device_peak_bytes": 42817451520,
+    "job": "Bouchet 33021310",
+    "node": "gpu_h200 a1126u28n01, 600 GB host, 6 CPU threads, host buffers on node-local NVMe"
    }
   ]
  },

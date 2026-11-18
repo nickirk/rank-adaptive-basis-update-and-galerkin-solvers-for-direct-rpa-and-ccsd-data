@@ -238,8 +238,8 @@ def plot_scaling(axes):
     ax_t.plot(wt_fit_n, np.exp(wt_intercept) * wt_fit_n ** wt_power,
               color=WATER, ls="--", lw=1.1, zorder=2)
 
-    # Show a measured B200 result without inventing a hardware-conversion factor.
-    # Once the H200 row arrives at this size, its measured point replaces this one.
+    # A B200 result is shown, without a hardware-conversion factor, only while
+    # no H200 row exists at its size; the H200 row for 130 waters replaced it.
     b200 = [row for row in spc if row["n_water"] == 130
             and "B200" in row.get("device", "") and row["n_water"] not in wt_n]
     b200_n = np.array([row["n_water"] for row in b200], float)
@@ -304,7 +304,7 @@ def plot_scaling(axes):
             "water_h200_timing_fit_count":len(wt),
             "water_b200_timing_sizes":b200_n.tolist(),
             "water_b200_timing_wall_s":b200_s.tolist(),
-            "water_b200_excluded_from_fit":True,
+            "water_b200_excluded_from_fit":bool(len(b200)),
             "timing_ticks":timing_ticks.tolist(),
             "timing_label_sizes":timing_labels.tolist(),
             "water_rank_sizes":wn_all.tolist(),"water_accuracy_sizes":w_n.tolist(),
