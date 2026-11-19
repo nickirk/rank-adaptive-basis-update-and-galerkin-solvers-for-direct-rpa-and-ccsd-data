@@ -69,17 +69,25 @@ def ref_eint(size):
 
 # Shorter (Ke 10-28: squarer panels, less height): unrotated tick labels and a shorter
 # structure row make every data panel close to square.
-fig = plt.figure(figsize=(7.0, 4.0), constrained_layout=True)
-gs = fig.add_gridspec(2, 3, height_ratios=[0.9, 1.0])
-ax_a = fig.add_subplot(gs[0, 0:2])
-ax_b = fig.add_subplot(gs[0, 2])
-ax_c = fig.add_subplot(gs[1, 0])
-ax_d = fig.add_subplot(gs[1, 1])
-ax_e = fig.add_subplot(gs[1, 2])
+# Manual layout (Ke 11-19): the first row starts on the left spine of (c), so the
+# letters (a) and (c) share one vertical line, and the right-axis label of (b) ends on
+# the right spine of (e).  (b) is moved onto that line after a first draw (see below).
+FIG_W, FIG_H = 7.0, 4.0
+LEFT, RIGHT, GAP = 0.092, 0.988, 0.107        # figure fractions; GAP holds a y label
+ROW1, ROW2 = (0.630, 0.975), (0.118, 0.505)
+BOX_W = (RIGHT - LEFT - 2 * GAP) / 3
+COL = [LEFT + i * (BOX_W + GAP) for i in range(3)]
+B_X0 = COL[2] - 0.070                         # first guess; corrected after the first draw
+A_X1 = B_X0 - 0.105                           # leaves room for the y label of (b)
+fig = plt.figure(figsize=(FIG_W, FIG_H))
+ax_a = fig.add_axes([COL[0], ROW1[0], A_X1 - COL[0], ROW1[1] - ROW1[0]])
+ax_b = fig.add_axes([B_X0, ROW1[0], BOX_W, ROW1[1] - ROW1[0]])
+ax_c, ax_d, ax_e = (fig.add_axes([x, ROW2[0], BOX_W, ROW2[1] - ROW2[0]]) for x in COL)
+LETTER_X, LETTER_Y = 0.02, 0.97               # axes fractions of a data panel
 
 
 def letter(ax, s):
-    ax.text(0.02, 0.97, s, transform=ax.transAxes, ha="left", va="top",
+    ax.text(LETTER_X, LETTER_Y, s, transform=ax.transAxes, ha="left", va="top",
             fontsize=10.5, fontweight="bold", color=INK)
 
 
@@ -96,7 +104,7 @@ lay = np.array([layer_of(z) if c else -1 for z, c in zip(X[:, 2], cu)])
 nlay = lay.max() + 1
 fill = {"Cu": CU_FILL, "C": C_FILL, "O": O_FILL}
 rad = {"Cu": 1.28, "C": 0.62, "O": 0.62}
-ax_a.set_aspect("equal"); ax_a.axis("off")
+ax_a.set_aspect("equal"); ax_a.set_anchor("W"); ax_a.axis("off")
 # side view: x against z of the one cell (no periodic images, Ke round 2), atoms drawn
 # back to front so the nearer rows overlap the farther ones
 ox = 0.0
@@ -104,8 +112,13 @@ for e_, p in sorted(zip(el, X), key=lambda t: -t[1][1]):
     ax_a.add_patch(plt.Circle((ox + p[0], p[2]), rad[e_] * 0.82, fc=fill[e_], ec=INK, lw=0.4,
                               zorder=3 if e_ != "Cu" else 2))
 # top view: x-y of the top Cu layer and the CO, cell outlined, beside the side view
-side_w = X[:, 0].max() - X[:, 0].min()
-tx0, ty0 = ox + side_w + 4.0, 0.0
+# The x range is the y range times the box aspect, so the equal-aspect drawing fills the
+# box: the side view starts at its left edge and the top view ends at its right edge.
+YLIM_A = (-1.8, 12.5)
+box_a = ax_a.get_position(original=True)   # the active box follows the aspect
+x_left = ox + X[:, 0].min() - rad["Cu"] * 0.82 - 0.3
+x_right = x_left + (YLIM_A[1] - YLIM_A[0]) * (box_a.width * FIG_W) / (box_a.height * FIG_H)
+tx0, ty0 = x_right - 1.5 - (A[0, 0] + A[1, 0]), 0.0
 top = lay == nlay - 1
 sub = lay == nlay - 2
 for mask, alpha in ((sub, 0.35), (top, 1.0)):
@@ -118,13 +131,15 @@ for e_ in ("C", "O"):
                               fc=fill[e_], ec=INK, lw=0.4, zorder=4 if e_ == "O" else 3))
 corner = np.array([[0, 0], A[0, :2], A[0, :2] + A[1, :2], A[1, :2], [0, 0]])
 ax_a.plot(tx0 + corner[:, 0], ty0 + corner[:, 1], color=INK, lw=0.8, zorder=5)
-ax_a.set_xlim(ox - 2.0, tx0 + A[0, 0] + A[1, 0] + 1.5)
-ax_a.set_ylim(-1.8, 12.5)
+ax_a.set_xlim(x_left, x_right)
+ax_a.set_ylim(*YLIM_A)
 ax_a.legend(handles=[Line2D([], [], lw=0, marker="o", ms=7, mfc=c, mec=INK, mew=0.4, label=l)
                      for c, l in ((CU_FILL, "Cu"), (C_FILL, "C"), (O_FILL, "O"))],
             loc="upper right", bbox_to_anchor=(1.0, 1.02), ncol=3, columnspacing=0.6,
             handletextpad=0.2)
-letter(ax_a, "(a)")
+# (a) sits at the x of (c) and the y of (b), in figure coordinates
+fig.text(COL[0] + LETTER_X * BOX_W, ROW1[0] + LETTER_Y * (ROW1[1] - ROW1[0]), "(a)",
+         ha="left", va="top", fontsize=10.5, fontweight="bold", color=INK)
 
 # ---- (b) rank against slab size at fixed tau -----------------------------
 # right axis: the same ranks as a percentage of the (live) pair dimension, in grey
@@ -225,7 +240,12 @@ ax_e.legend(loc="lower right")
 letter(ax_e, "(e)")
 
 
-
+# ---- (b) onto the right spine of (e) --------------------------------------
+# Shift (b) and its twin so the right-axis label ends exactly at RIGHT.
+fig.canvas.draw()
+shift = RIGHT - ax_b2.yaxis.label.get_window_extent().x1 / fig.bbox.width
+q = ax_b.get_position()
+ax_b.set_position([q.x0 + shift, q.y0, q.width, q.height])   # the twin axis follows
 fig.savefig(ROOT / "fig4.pdf")
 
 for s in SIZES:
