@@ -113,12 +113,14 @@ for e_, p in sorted(zip(el, X), key=lambda t: -t[1][1]):
                               zorder=3 if e_ != "Cu" else 2))
 # top view: x-y of the top Cu layer and the CO, cell outlined, beside the side view
 # The x range is the y range times the box aspect, so the equal-aspect drawing fills the
-# box: the side view starts at its left edge and the top view ends at its right edge.
+# box: the side view starts at its left edge.  The top view and the atom legend sit
+# TOP_SHIFT short of the right edge, clear of the y label of (b) (Ke 11-19).
 YLIM_A = (-1.8, 12.5)
 box_a = ax_a.get_position(original=True)   # the active box follows the aspect
 x_left = ox + X[:, 0].min() - rad["Cu"] * 0.82 - 0.3
 x_right = x_left + (YLIM_A[1] - YLIM_A[0]) * (box_a.width * FIG_W) / (box_a.height * FIG_H)
-tx0, ty0 = x_right - 1.5 - (A[0, 0] + A[1, 0]), 0.0
+TOP_SHIFT = 3.5
+tx0, ty0 = x_right - 1.5 - TOP_SHIFT - (A[0, 0] + A[1, 0]), 0.0
 top = lay == nlay - 1
 sub = lay == nlay - 2
 for mask, alpha in ((sub, 0.35), (top, 1.0)):
@@ -135,8 +137,8 @@ ax_a.set_xlim(x_left, x_right)
 ax_a.set_ylim(*YLIM_A)
 ax_a.legend(handles=[Line2D([], [], lw=0, marker="o", ms=7, mfc=c, mec=INK, mew=0.4, label=l)
                      for c, l in ((CU_FILL, "Cu"), (C_FILL, "C"), (O_FILL, "O"))],
-            loc="upper right", bbox_to_anchor=(1.0, 1.02), ncol=3, columnspacing=0.6,
-            handletextpad=0.2)
+            loc="upper center", bbox_to_anchor=(tx0 + (A[0, 0] + A[1, 0]) / 2, YLIM_A[1] + 0.3),
+            bbox_transform=ax_a.transData, ncol=3, columnspacing=0.6, handletextpad=0.2)
 # (a) sits at the x of (c) and the y of (b), in figure coordinates
 fig.text(COL[0] + LETTER_X * BOX_W, ROW1[0] + LETTER_Y * (ROW1[1] - ROW1[0]), "(a)",
          ha="left", va="top", fontsize=10.5, fontweight="bold", color=INK)
