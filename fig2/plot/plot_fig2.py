@@ -1,4 +1,4 @@
-"""Fig. 2: (a) exact and retained dRPA spectrum of (H2O)5; (b) BUG and rank-matched
+"""Fig. 2: (a) exact dRPA and CCSD amplitude spectra of (H2O)5 with the BUG core values; (b) BUG and rank-matched
 exact spectral-truncation energy errors for dRPA and CCSD.
 Also writes figS1.pdf (Supplementary Fig. S1): panel (b) for direct MP2, dRPA, full MP2 and CCSD.
 
@@ -18,6 +18,8 @@ ROOT = HERE.parent
 DATA = ROOT / "data" / "bug_schematic_water5.json"
 BASIS_DATA = ROOT / "data" / "bug_vs_eigenbasis.json"
 FULL_DATA = ROOT / "data" / "full_mp2_ccsd.json"
+CCSD_DATA = ROOT / "data" / "ccsd_vs_eigenbasis.json"
+RPA_C, CCSD_C = "#d6772a", "#8a4fbf"      # method colours shared with panel_energy
 
 
 OURS = "#2a78d6"     # pair basis U, retained modes
@@ -35,26 +37,34 @@ plt.rcParams.update({
 
 
 
-def panel_b(ax, d):
+def panel_b(ax, d, c):
+    """Exact amplitude spectra (lines) and BUG core values at the same tau (dots), dRPA and CCSD
+    (Ke 229c2417, 2026-11-20).  The first 1000 of the 2375 modes are shown so the dots stay readable."""
     ex = np.asarray(d["dense"]["eig_T_sorted_abs_desc"])
     bug = np.asarray(d["bug"]["s_abs_sorted_desc"])
     tau, r = d["bug"]["tau"], d["bug"]["rank"]
+    row = [x for x in c["ccsd"] if x["tau"] == tau][0]
+    exc = np.abs(np.asarray(c["s_exact"]))
+    bugc = np.abs(np.asarray(row["per_direction"]["s_bug"]))
+    rc = row["rank"]
+    assert exc.size == ex.size and bugc.size == rc and np.all(np.diff(exc) <= 0)
     x = np.arange(1, ex.size + 1)
-    ax.fill_between(x[:r], ex[:r] / ex[0], 1e-12, color=OURS, alpha=0.15, lw=0)
-    ax.plot(x, ex / ex[0], color=INK, lw=1.0, label="exact")
-    ax.plot(np.arange(1, bug.size + 1), bug / bug[0], ls="none", marker="o", ms=1.6, color=OURS,
-            label="BUG")
+    for e, b, rr, col, lab in ((ex, bug, r, RPA_C, "dRPA"), (exc, bugc, rc, CCSD_C, "CCSD")):
+        ax.plot(x, e / e[0], color=INK, lw=0.9, label="exact" if lab == "dRPA" else None)
+        ax.plot(np.arange(1, b.size + 1), b / b[0], ls="none", marker="o", ms=1.7, color=col,
+                label=f"BUG-{lab}")
+        ax.axvline(rr, color=col, lw=0.8)
     ax.axhline(tau, color=INK, lw=0.8, ls="--")
-    ax.text(ex.size * 0.97, tau * 1.6, r"$\tau$", ha="right", va="bottom", fontsize=9)
-    ax.axvline(r, color=OURS, lw=0.8)
-    ax.text(r * 1.04, 0.3, f"$r={r}$", ha="left", va="center", fontsize=9, color=INK)
+    ax.text(40, tau * 0.55, r"$\tau$", ha="left", va="top", fontsize=9)
+    ax.text(r * 0.97, 1e-7, f"$r={r}$", ha="right", va="center", fontsize=8.5, color=INK)
+    ax.text(rc * 1.04, 1e-7, f"$r={rc}$", ha="left", va="center", fontsize=8.5, color=INK)
     ax.set_yscale("log")
     ax.yaxis.set_major_locator(matplotlib.ticker.LogLocator(base=10, numticks=20))
-    ax.set_ylim(1e-12, 3)
-    ax.set_xlim(0, ex.size)
+    ax.set_ylim(1e-8, 3)
+    ax.set_xlim(0, 1000)
     ax.set_xlabel(r"mode $x$")
     ax.set_ylabel(r"$|s_x|/\max|s|$")
-    ax.legend(frameon=False, loc="upper right", handlelength=1.2)   # empty corner, clear of the shaded retained modes
+    ax.legend(frameon=False, loc="upper right", handlelength=1.2, markerscale=2)
 
 
 ALL_SERIES = ("direct MP2", "dRPA", "full MP2", "CCSD")
@@ -109,6 +119,10 @@ def main():
     assert d["basis"].lower() == full["basis"].lower() and full["electrons"] == "all"
     assert benchmark["taus"] == full["taus"]
     assert all(row["converged"] for row in full["ccsd"])
+    ccsd = json.loads(CCSD_DATA.read_text())
+    assert ccsd["system"] == d["system"] and ccsd["nov"] == d["nov"] and ccsd["taus"] == full["taus"]
+    for new, old in zip(ccsd["ccsd"], full["ccsd"], strict=True):      # the rerun that kept S and U is the same series
+        assert new["rank"] == old["rank"] and np.isclose(new["dE_bug"], old["dE_bug"], rtol=0, atol=1e-12)
     for direct, exchange in zip(benchmark["mp2"], full["mp2_full"], strict=True):
         assert (direct["tau"], direct["rank"]) == (exchange["tau"], exchange["rank"])
         assert np.isclose(direct["dE_bug"], exchange["dE_direct_bug"], rtol=0, atol=1e-12)
@@ -121,15 +135,15 @@ def main():
     bottom = comparison.add_gridspec(1, 2)
     ax_spectrum = comparison.add_subplot(bottom[0, 0])
     ax_energy = comparison.add_subplot(bottom[0, 1])
-    panel_b(ax_spectrum, d)
+    panel_b(ax_spectrum, d, ccsd)
     panel_energy(ax_energy, benchmark, full, MAIN_SERIES)
     ax_energy.set_xlim(7e-2, 6e-5)
     # Decade labels only, unrotated, so the side-by-side row stays short.
     ax_energy.xaxis.set_major_locator(matplotlib.ticker.FixedLocator([1e-2, 1e-3, 1e-4]))
     ax_energy.xaxis.set_minor_locator(matplotlib.ticker.LogLocator(base=10, subs=np.arange(2, 10), numticks=12))
     ax_energy.xaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
-    ax_spectrum.yaxis.set_major_locator(matplotlib.ticker.FixedLocator(10.0 ** np.arange(-12, 1, 2)))
-    ax_spectrum.yaxis.set_minor_locator(matplotlib.ticker.FixedLocator(10.0 ** np.arange(-11, 1, 2)))
+    ax_spectrum.yaxis.set_major_locator(matplotlib.ticker.FixedLocator(10.0 ** np.arange(-8, 1, 2)))
+    ax_spectrum.yaxis.set_minor_locator(matplotlib.ticker.FixedLocator(10.0 ** np.arange(-7, 1, 2)))
     ax_spectrum.yaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
     comparison.canvas.draw()
     renderer = comparison.canvas.get_renderer()

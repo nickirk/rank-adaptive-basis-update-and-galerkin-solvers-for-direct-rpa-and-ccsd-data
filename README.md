@@ -15,7 +15,8 @@ contain the cluster paths and environments of the original runs; adjust these be
 Drawing only, no data.
 
 ## Fig. 2 — comparison with exact spectral truncation, (H2O)5, cc-pVDZ
-Panel (b) shows dRPA and CCSD. The same plot script also writes `fig2/figS1.pdf`, Supplementary Fig. S1,
+Panel (a) shows the exact dRPA and CCSD amplitude spectra with the BUG core values at τ = 1e-4; panel (b) shows
+dRPA and CCSD energy errors. The same plot script also writes `fig2/figS1.pdf`, Supplementary Fig. S1,
 which adds direct and full MP2 from the same data.
 
 | data | run |
@@ -23,8 +24,10 @@ which adds direct and full MP2 from the same data.
 | `bug_schematic_water5.json` (spectrum) | `bug_schematic_data.py` (pytc 45f1bf9) |
 | `bug_vs_eigenbasis.json` (direct MP2, dRPA) | `bug_vs_eigenbasis.py` |
 | `full_mp2_ccsd.json` (full MP2, CCSD) | `full_mp2_ccsd.py` (pytc 19af7f2) |
+| `ccsd_vs_eigenbasis.json` (CCSD spectrum, BUG-CCSD core values, subspace diagnostics) | `ccsd_vs_eigenbasis.py` + `ccsd_vs_eigenbasis.sbatch` (pytc 19af7f2, one H200) |
 
-Geometry: `run/manifest_water_martinez.json`. All three ran on a workstation.
+Geometry: `run/manifest_water_martinez.json`. The first three ran on a workstation. `ccsd_vs_eigenbasis.py` repeats the
+CCSD series of `full_mp2_ccsd.py` and keeps the core and basis; it reproduces those ranks and BUG energies to 2e-14 Eh.
 
 ## Fig. 3 — molecular dRPA
 | panel / data | run |
