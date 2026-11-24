@@ -54,7 +54,7 @@ drivers. They reproduce the original (3×3) CO energy exactly.
 | `ccsd-water-clusters.json`, BUG 5–15 | `run/bug/profile_bugccsd_5acdbdc_tzvp.py` + `submit_t169_tzA.sbatch` (pytc 5acdbdc) |
 | BUG 20–35 | `run/bug/profile_bugccsd_e85c833.py` + `submit_t169_fold.sbatch`, `submit_t169_f30.sbatch`, `submit_t169_f35.sbatch` (pytc e85c833) |
 | canonical DF-CCSD references | `run/reference/pyscf_ccsd_ref.py` + `submit_pyscf_ref_tzvp.sbatch` (10–20); `pyscf_ccsd_ref_tblis.py` + `tblis_patch.py` (25, 30) |
-| `cpu-timing-matched-stop.json` | `run/cpu-timing/`: BUG `bug_ccsd_cpu.sbatch` + `profile_bugccsd_main.py` (pytc d5a8bab, NumPy/BLAS path; solver source archived in `pytc_d5a8bab/`, see its README); canonical `ref_tblis_N.sbatch` + `tstamp.py`; tables `collect_cpu_timing.py`, `matched_stop_tables.py`; 35-water row `add_bug_only_rows.py` |
+| `cpu-timing-matched-stop.json` | `run/cpu-timing/`: BUG `bug_ccsd_cpu.sbatch` + `profile_bugccsd_main.py` (pytc d5a8bab, NumPy/BLAS path; solver source archived in `pytc_d5a8bab/`, see its README); canonical `ref_tblis_N.sbatch` + `tstamp.py`; tables `collect_cpu_timing.py`, `matched_stop_tables.py`; 35-water row `add_bug_only_rows.py`; process-peak memory and the 330 GB canonical runs `add_process_peaks.py` |
 
 Basis `run/jgauss-tzp1.nw`; geometries `run/manifest_water_martinez.json`. RR-CCSD values are digitized from
 Hohenstein and Martínez (cited in the paper). The plot script refits the log-log timing exponents from the data.

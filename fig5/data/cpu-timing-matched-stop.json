@@ -18,7 +18,10 @@
    "bug_job": "Grace 61724800",
    "ratio_bug_over_canonical": 3.3123152175469546,
    "canonical_peak_rss_gib": 2.7,
-   "bug_peak_rss_gib": 6.8
+   "bug_peak_rss_gib": 6.8,
+   "canonical_process_peak_gib": 2.1749000549316406,
+   "canonical_max_memory_mb": 440000,
+   "bug_process_peak_gib": 5.707752227783203
   },
   {
    "n_water": 10,
@@ -36,7 +39,10 @@
    "bug_job": "Grace 61724801",
    "ratio_bug_over_canonical": 2.2995573035249692,
    "canonical_peak_rss_gib": 31.7,
-   "bug_peak_rss_gib": 18.4
+   "bug_peak_rss_gib": 18.4,
+   "canonical_process_peak_gib": 18.77448272705078,
+   "canonical_max_memory_mb": 440000,
+   "bug_process_peak_gib": 16.42797088623047
   },
   {
    "n_water": 15,
@@ -54,7 +60,10 @@
    "bug_job": "Grace 61724802",
    "ratio_bug_over_canonical": 1.649212646763977,
    "canonical_peak_rss_gib": 153.6,
-   "bug_peak_rss_gib": 38.0
+   "bug_peak_rss_gib": 38.0,
+   "canonical_process_peak_gib": 89.06768417358398,
+   "canonical_max_memory_mb": 440000,
+   "bug_process_peak_gib": 36.62506866455078
   },
   {
    "n_water": 20,
@@ -72,7 +81,10 @@
    "bug_job": "Grace 61724803",
    "ratio_bug_over_canonical": 1.4362163332213649,
    "canonical_peak_rss_gib": 465.5,
-   "bug_peak_rss_gib": 63.1
+   "bug_peak_rss_gib": 63.1,
+   "canonical_process_peak_gib": 275.66480255126953,
+   "canonical_max_memory_mb": 440000,
+   "bug_process_peak_gib": 56.64495849609375
   },
   {
    "n_water": 25,
@@ -90,7 +102,10 @@
    "bug_job": "Grace 61724804",
    "ratio_bug_over_canonical": 1.0887823056048918,
    "canonical_peak_rss_gib": 478.2,
-   "bug_peak_rss_gib": 116.8
+   "bug_peak_rss_gib": 116.8,
+   "canonical_process_peak_gib": 381.6667938232422,
+   "canonical_max_memory_mb": 440000,
+   "bug_process_peak_gib": 105.25883483886719
   },
   {
    "n_water": 30,
@@ -108,7 +123,10 @@
    "bug_job": "Grace 61724805",
    "ratio_bug_over_canonical": 1.0428979133951182,
    "canonical_peak_rss_gib": 478.2,
-   "bug_peak_rss_gib": 177.0
+   "bug_peak_rss_gib": 177.0,
+   "canonical_process_peak_gib": 388.5165023803711,
+   "canonical_max_memory_mb": 440000,
+   "bug_process_peak_gib": 158.95739364624023
   }
  ],
  "loglog_fits": {
@@ -182,9 +200,31 @@
    ],
    "canonical_extrapolation": "N_15_30 log-log fit of canonical_matched_s (exponent 5.353 +- 0.087); canonical 35-water run Grace 61818275 OOM in its first CCSD iteration",
    "ratio_bug_over_canonical_extrapolated": 0.8840088835920128,
-   "bug_peak_rss_gib_slurm": 290.5
+   "bug_peak_rss_gib_slurm": 290.5,
+   "bug_process_peak_gib": 262.1016044616699
   }
  ],
  "bug_only_note": "BUG-only clusters beyond the measured canonical series; canonical values there are fit extrapolations, never measurements (Ke 185c86e8, option c).",
- "peak_rss_note": "Peak RSS = Slurm sacct MaxRSS of the .batch step (queried 2026-10-30). Canonical values from 20 waters on are limited by the 480G allocation (PySCF fills max_memory). bug_peak_rss_gib on the 35-water row is the in-process peak; bug_peak_rss_gib_slurm the sacct value."
+ "peak_rss_note": "canonical_peak_rss_gib and bug_peak_rss_gib = Slurm sacct MaxRSS of the .batch step (queried 2026-10-30); bug_peak_rss_gib on the 35-water row is the in-process peak and bug_peak_rss_gib_slurm the sacct value. canonical_process_peak_gib and bug_process_peak_gib = peak resident set size recorded by the process itself (peak_rss_gib of the run record). PySCF fills max_memory: the canonical values from 25 waters on depend on that limit, see canonical_low_limit_runs.",
+ "canonical_low_limit_runs": [
+  {
+   "n_water": 25,
+   "canonical_job": "Grace 61408455",
+   "canonical_max_memory_mb": 330000,
+   "canonical_process_peak_gib": 287.2292137145996,
+   "canonical_full_s": 104903.20175840298,
+   "canonical_e_corr": -5.754514551998234,
+   "full_s_over_timing_run": 1.0036143770213655
+  },
+  {
+   "n_water": 30,
+   "canonical_job": "Grace 61408454",
+   "canonical_max_memory_mb": 330000,
+   "canonical_process_peak_gib": 298.7073516845703,
+   "canonical_full_s": 297152.940222159,
+   "canonical_e_corr": -6.907499385297741,
+   "full_s_over_timing_run": 1.020448702450625
+  }
+ ],
+ "canonical_low_limit_note": "The same canonical solves (same script, node type and 480G allocation) with PySCF max_memory 330000 MB instead of 440000 MB. canonical_full_s is the wall time to full convergence (conv 1e-9) and is compared with canonical_full_s of the timing run of that size. The canonical 35-water run (Grace 61818275, max_memory 330000 MB) was killed by Slurm for exceeding the allocation in its first CCSD iteration."
 }
