@@ -1,11 +1,10 @@
 """Fig. 6: benzene dimers (S22 PD and T-shaped).
 
-(a) CCSD IE error; (b) (T) IE error;
-(c) projected (T) IE error; (d) separate CPU CCSD timings at tau=.003.
-All three convergence panels use the same BUG amplitudes at five thresholds,
-from .03 through .0003. Conventional (T) uses canonical denominators without
-projection. Symbols are computed values; lines only connect them. Existing
-conventional 1e-4 results remain in the raw data and SI tables.
+(a) CCSD IE error; (b) conventional (T) IE error; (c) projected (T) IE error.
+All three panels use the same BUG amplitudes at five thresholds, from .03 through .0003.
+Conventional (T) uses canonical denominators without projection. Symbols are computed
+values; lines only connect them. The band marks +-0.1 kcal/mol. Existing conventional
+1e-4 results remain in the raw data and SI tables. The CPU timings are in Fig. 7(c).
 
 Run: python fig6/plot/plot_fig6.py  ->  fig6/fig6.pdf
 """
@@ -42,13 +41,12 @@ plt.rcParams.update({
     "grid.linewidth": 0.5, "legend.frameon": False, "figure.dpi": 200,
 })
 
-# One row (Ke 10-28: squarer panels, less height): a narrow geometry column, then the three
-# convergence panels and the CPU cost as near-square panels.
-fig = plt.figure(figsize=(7.0, 2.45), constrained_layout=True)
+# One row: a narrow geometry column, then the three convergence panels as near-square panels.
+fig = plt.figure(figsize=(7.0, 2.6), constrained_layout=True)
 fig.get_layout_engine().set(w_pad=0.04, wspace=0.03)
-geom_fig, data_fig = fig.subfigures(1, 2, width_ratios=[0.11, 0.89], wspace=0)
+geom_fig, data_fig = fig.subfigures(1, 2, width_ratios=[0.13, 0.87], wspace=0)
 ax_pd, ax_ts = geom_fig.subplots(2, 1)
-ax_c, ax_dt, ax_t, ax_cpu = data_fig.subplots(1, 4)
+ax_c, ax_dt, ax_t = data_fig.subplots(1, 3)
 GEOM = ROOT / "data"
 drawn = [(ax, draw_dimer(ax, GEOM / name, kind), lab, col) for ax, name, kind, lab, col in
          ((ax_pd, "pd.xyz", "pd", "PD", PD), (ax_ts, "tshaped.xyz", "t", "T-shaped", TS))]
@@ -98,9 +96,10 @@ for conf, col in (("PD", PD), ("T-shaped", TS)):
 triples_label = r"$\Delta\mathrm{IE}_{\mathrm{conventional}\,(\mathrm{T})}$"
 panel_c_label = r"$\Delta\mathrm{IE}_{\mathrm{projected}\,(\mathrm{T})}$"
 # Short y labels; the panel titles name the error (one row leaves no room for long labels).
-for ax, lab, title in ((ax_c, r"$\Delta\mathrm{IE}$ (kcal/mol)", "CCSD"),
-                       (ax_dt, None, "conventional (T)"),
-                       (ax_t, None, "projected (T)")):
+IE_LABEL = r"$\Delta\mathrm{IE}$ (kcal/mol)"
+for ax, lab, title in ((ax_c, IE_LABEL, "CCSD"),
+                       (ax_dt, IE_LABEL, "conventional (T)"),
+                       (ax_t, IE_LABEL, "projected (T)")):
     ax.set_title(title, fontsize=9)
     ax.set_xscale("log")
     ax.set_xlim(0.045, 2.2e-4)                  # tighter threshold to the right
@@ -108,8 +107,7 @@ for ax, lab, title in ((ax_c, r"$\Delta\mathrm{IE}$ (kcal/mol)", "CCSD"),
     ax.xaxis.set_major_locator(matplotlib.ticker.FixedLocator([1e-2, 1e-3]))
     ax.xaxis.set_minor_locator(matplotlib.ticker.LogLocator(base=10, subs=np.arange(2, 10), numticks=12))
     ax.xaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
-    if ax is ax_c:
-        ax.axhspan(-0.1, 0.1, color=BAND, zorder=0)
+    ax.axhspan(-0.1, 0.1, color=BAND, zorder=0)   # +-0.1 kcal/mol in all three panels
     ax.axhline(0, color=INK, lw=0.7, zorder=1)
     ax.set_xlabel(r"threshold $\tau$")
     if lab:
@@ -117,46 +115,22 @@ for ax, lab, title in ((ax_c, r"$\Delta\mathrm{IE}$ (kcal/mol)", "CCSD"),
     ax.grid(True, which="major", axis="y"); ax.set_axisbelow(True)
 ax_c.set_ylim(-0.33, 0.08)
 ax_c.set_yticks([-0.3, -0.2, -0.1, 0.0])
-ax_dt.set_ylim(-0.074, 0.018)
-ax_dt.set_yticks([-0.06, -0.04, -0.02, 0.0])
+ax_dt.set_ylim(-0.125, 0.03)                    # wide enough to show the lower band edge
+ax_dt.set_yticks([-0.10, -0.05, 0.0])
 ax_t.set_ylim(-0.025, 1.0)
 ax_t.set_yticks([0, .2, .4, .6, .8, 1.0])
 
-CPU = ROOT / "data/timing-matched-stop.json"
-cpu_data = json.loads(CPU.read_text())
-cpu_rows = [next(row for row in cpu_data["rows"] if row["basis"] == basis and row["tau"] == .003)
-            for basis in ("aug-cc-pVDZ", "aug-cc-pVTZ", "aug-cc-pVQZ")]
-cpu_values = {"canonical_h": [row["canonical_matched_s"] / 3600 for row in cpu_rows],
-              "BUG_h": [row["bug_s"] / 3600 for row in cpu_rows],
-              "BUG_IE_error_kcal_mol": [row["bug_ie_err_kcal"] for row in cpu_rows]}
-for key, color, marker, face, ls, label in (
-    ("canonical_h", INK, "s", "white", "--", "canonical DF-CCSD"),
-    ("BUG_h", PD, "o", PD, "-", "BUG-CCSD"),
-):
-    ax_cpu.plot([0, 1, 2], cpu_values[key], color=color, ls=ls, lw=1.3,
-                marker=marker, mfc=face, mew=1, ms=4.5, label=label)
-ax_cpu.set_yscale("log")
-ax_cpu.set_xlim(-.30, 2.30); ax_cpu.set_ylim(.23, 230)
-ax_cpu.set_xticks([0, 1, 2], ["DZ", "TZ", "QZ"])
-ax_cpu.yaxis.set_major_locator(matplotlib.ticker.LogLocator(base=10))
-ax_cpu.yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"{v:g}"))
-ax_cpu.set_ylabel("wall time (h)")
-ax_cpu.set_title("CCSD cost", fontsize=9)
-ax_cpu.set_xlabel("aug-cc-pV$X$Z")
-ax_cpu.grid(axis="y", which="major"); ax_cpu.set_axisbelow(True)
 data_fig.legend(handles=[
-    Line2D([], [], color=INK, ls="--", marker="s", mfc="white", mew=1, ms=4.5, lw=1.3, label="canonical (d)"),
-    Line2D([], [], color=PD, marker="o", ms=4.5, lw=1.3, label="BUG (d)"),
-    Line2D([], [], color=PD, marker="o", ms=4.5, lw=1.3, label="PD, aVTZ"),
-    Line2D([], [], color=PD, marker="o", ms=4.5, mfc="white", mew=1.1, lw=1.3, ls="--", label="PD, aVDZ"),
-    Line2D([], [], color=TS, marker="s", ms=4.5, lw=1.3, label="T-shaped, aVTZ"),
+    Line2D([], [], color=PD, marker="o", ms=4.5, lw=1.3, label="PD, aug-cc-pVTZ"),
+    Line2D([], [], color=PD, marker="o", ms=4.5, mfc="white", mew=1.1, lw=1.3, ls="--", label="PD, aug-cc-pVDZ"),
+    Line2D([], [], color=TS, marker="s", ms=4.5, lw=1.3, label="T-shaped, aug-cc-pVTZ"),
     Line2D([], [], color=TS, marker="s", ms=4.5, mfc="white", mew=1.1, lw=1.3, ls="--",
-           label="T-shaped, aVDZ")], loc="outside lower center", ncols=3,
-           handlelength=1.5, handletextpad=0.5, columnspacing=1.2)
+           label="T-shaped, aug-cc-pVDZ")], loc="outside lower center", ncols=2,
+           handlelength=1.8, handletextpad=0.5, columnspacing=2.0)
 
 fig.canvas.draw()
-# panel letters inside the axes at (0.02, 0.97), as in every other figure (Ke)
-for ax, lab in ((ax_c, "(a)"), (ax_dt, "(b)"), (ax_t, "(c)"), (ax_cpu, "(d)")):
+# panel letters inside the axes at (0.02, 0.97), as in every other figure 
+for ax, lab in ((ax_c, "(a)"), (ax_dt, "(b)"), (ax_t, "(c)")):
     ax.text(0.02, 0.97, lab, transform=ax.transAxes, ha="left", va="top",
             fontsize=10.5, fontweight="bold", color=INK)
 fig.canvas.draw()

@@ -1,5 +1,5 @@
-"""Fig. 2: (a) exact dRPA and CCSD amplitude spectra of (H2O)5 with the BUG core values; (b) BUG and rank-matched
-exact spectral-truncation energy errors for dRPA and CCSD.
+"""Fig. 2: (a) exact dRPA and CCSD amplitude spectra of (H2O)5 with the BUG core values; (b) BUG (crosses) and
+rank-matched exact spectral-truncation (open circles) energy errors for dRPA and CCSD.
 Also writes figS1.pdf (Supplementary Fig. S1): panel (b) for direct MP2, dRPA, full MP2 and CCSD.
 
 Run: python fig2/plot/plot_fig2.py  ->  fig2/fig2.pdf, fig2/figS1.pdf
@@ -109,6 +109,27 @@ def panel_energy(ax, benchmark, full, series=ALL_SERIES):
     ax.grid(True, which="major", color="#e4e3dd", lw=0.5)
 
 
+def panel_energy_main(ax, benchmark, full):
+    """Main-text panel (b): open circles for the rank-matched spectral reference, crosses for BUG, one colour per
+    method, no connecting lines, one legend."""
+    ratios = []
+    for rows, color, label in ((benchmark["rpa"], RPA_C, "dRPA"), (full["ccsd"], CCSD_C, "CCSD")):
+        tau = np.array([r["tau"] for r in rows])
+        ref, bug = np.array([r["dE_eig"] for r in rows]), np.array([r["dE_bug"] for r in rows])
+        ax.loglog(tau, np.abs(ref), ls="none", marker="o", ms=6.5, mfc="none", mec=color, mew=1.1, zorder=3,
+                  label=f"{label}, spectral ref.")
+        ax.loglog(tau, np.abs(bug), ls="none", marker="x", ms=4.6, color=color, mew=1.4, zorder=4, label=f"{label}, BUG")
+        ratios.extend(np.log(np.abs(bug) / tau ** 2))
+    grid = np.geomspace(5e-2, 6e-5, 50)
+    ax.loglog(grid, 3 * np.exp(np.median(ratios)) * grid ** 2, color="#8c8b84", lw=0.9, ls=":", zorder=1,
+              label=r"$\propto\tau^2$")
+    ax.legend(frameon=False, loc="lower left", handlelength=1.2, labelspacing=0.15, borderaxespad=0.2, fontsize=8.5)
+    ax.set_xlim(7e-2, 6e-5); ax.set_ylim(5e-9, 2.5e-2)
+    ax.set_xlabel(r"threshold $\tau$"); ax.set_ylabel(r"$|\Delta E|$ (E$_h$)")
+    ax.yaxis.set_major_locator(matplotlib.ticker.LogLocator(base=10, numticks=12))
+    ax.grid(True, which="major", color="#e4e3dd", lw=0.5); ax.set_axisbelow(True)
+
+
 def main():
     data = DATA
     d = json.loads(data.read_text())
@@ -136,8 +157,7 @@ def main():
     ax_spectrum = comparison.add_subplot(bottom[0, 0])
     ax_energy = comparison.add_subplot(bottom[0, 1])
     panel_b(ax_spectrum, d, ccsd)
-    panel_energy(ax_energy, benchmark, full, MAIN_SERIES)
-    ax_energy.set_xlim(7e-2, 6e-5)
+    panel_energy_main(ax_energy, benchmark, full)
     # Decade labels only, unrotated, so the side-by-side row stays short.
     ax_energy.xaxis.set_major_locator(matplotlib.ticker.FixedLocator([1e-2, 1e-3, 1e-4]))
     ax_energy.xaxis.set_minor_locator(matplotlib.ticker.LogLocator(base=10, subs=np.arange(2, 10), numticks=12))

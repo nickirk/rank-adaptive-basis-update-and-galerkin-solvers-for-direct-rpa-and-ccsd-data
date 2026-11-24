@@ -1,6 +1,7 @@
-"""Fig. 3: molecular dRPA. (a) acene branch diagnostic and energy error; (b) lambda_max
-against the mean-field gap; (c) retained rank and relative error for alkanes and water
-clusters; (d) solver wall time.
+"""Fig. 3: molecular dRPA. (a) lambda_max against the number of rings for the acenes; (b) energy
+error of the same runs; (c) lambda_max against the mean-field gap; (d) retained rank for alkanes
+and water clusters; (e) relative energy error of the same runs. The solver wall times are in
+Fig. 7(d).
 
 Run: python fig3/plot/plot_fig3.py  ->  fig3/fig3.pdf
 """
@@ -315,33 +316,51 @@ def plot_scaling(axes):
             "relative_error_bound":REL_BOUND}
 
 def make_figure():
-    # Fixed physical positions keep both shared-axis pairs aligned and their
-    # error strips close, without shrinking the established type sizes.
-    width, height = 7.0, 4.05
-    fig = plt.figure(figsize=(width, height))
-    left, right, left_width, right_width = .86, 4.40, 2.78, 2.56
-    lower, upper = .48, height - 1.69   # row gap 0.46: no legend between the rows
-    strip, gap, total = .46, .12, 1.42
+    plt.rcParams.update({"mathtext.fontset": "dejavuserif"})      # math in the serif face, as in the other figures
+    fig = plt.figure(figsize=(7.0, 4.3), constrained_layout=True)
+    fig.get_layout_engine().set(w_pad=0.04, h_pad=0.06, wspace=0.03, hspace=0.04)
+    gs = fig.add_gridspec(2, 6)
+    ax_a, ax_b, ax_c = (fig.add_subplot(gs[0, i:i + 2]) for i in (0, 2, 4))
+    ax_d, ax_e = fig.add_subplot(gs[1, 0:3]), fig.add_subplot(gs[1, 3:6])
+    # plot_scaling also draws the wall times; that panel is now Fig. 7(d), so it goes to a discarded axis
+    hidden = fig.add_axes([0, 0, 0.1, 0.1]); hidden.set_in_layout(False)
 
-    def add(x, y, w, h, sharex=None):
-        return fig.add_axes([x/width, y/height, w/width, h/height], sharex=sharex)
+    metrics = {"branch": plot_branch((ax_a, ax_b, ax_c)), "scaling": plot_scaling((ax_d, hidden, ax_e))}
+    hidden.remove()
 
-    branch = add(left, upper + strip + gap, left_width, total - strip - gap)
-    branch_error = add(left, upper, left_width, strip, sharex=branch)
-    gap_diagnostic = add(right, upper, right_width, total)
-    rank = add(left, lower + strip + gap, left_width, total - strip - gap)
-    relative_error = add(left, lower, left_width, strip, sharex=rank)
-    timing = add(right, lower, right_width, total)
-    # Logical order follows the source datasets, independently of placement.
-    axes = np.array([[branch, branch_error, gap_diagnostic],
-                     [rank, timing, relative_error]])
-    metrics = {"branch": plot_branch(axes[0]), "scaling": plot_scaling(axes[1])}
-    for ax in (branch, rank):
-        ax.set_xlabel("")
-        ax.tick_params(axis="x", which="both", labelbottom=False, bottom=False)
-        ax.spines["bottom"].set_visible(False)
-    for ax in (branch_error, relative_error):
-        ax.spines["top"].set_visible(False)
+    # full-height panels: a tick every third decade and a one-line label for the energy error
+    ax_b.set_ylabel(r"$|\Delta E_c|$ ($E_h$)")
+    ax_b.set_yticks([1e-9, 1e-6, 1e-3, 1e0])
+    ax_b.yaxis.set_minor_locator(matplotlib.ticker.FixedLocator([10.0 ** i for i in range(-8, 2) if i % 3]))
+    ax_b.yaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
+    ax_a.get_legend().remove()
+    fig.legend(handles=[Line2D([], [], label="standard drCCD", color=STD, lw=1.5, ls="--", marker="o",
+                               ms=4.6, mfc="white", mew=1.3),
+                        Line2D([], [], label="this work", color=OURS, lw=1.5, marker="o", ms=4.6)],
+               loc="outside upper left", ncols=2, handlelength=1.6, columnspacing=1.2, borderaxespad=0.1)
+    ax_c.get_legend().remove()
+    ax_c.legend(handles=[Line2D([], [], color=OURS, lw=0, marker="o", ms=5.0, label="acenes"),
+                         Line2D([], [], color=STD, lw=0, marker="D", ms=5.0, label="Li clusters"),
+                         Line2D([], [], color=OURS, lw=1.0, ls="--",
+                                label=rf"$\propto\Delta^{{{metrics['branch']['acene_fit_exponent']:.2f}}}$")],
+                loc="upper left", bbox_to_anchor=(0.0, 0.90), handlelength=1.6, labelspacing=0.25, borderaxespad=0.3)
+    ax_c.set_ylim(0.05, 40.0)
+    for t in ax_c.texts:                            # Li30 beside its own diamond, not under the acene line
+        if "30" in t.get_text():
+            t.set_position((-7, -1)); t.set_ha("right"); t.set_va("top")
+        elif "50" in t.get_text():
+            t.set_position((-2, 7))
+    ax_d.legend(loc="lower right", handlelength=1.1, labelspacing=0.3)
+    ax_e.set_ylim(5e-8, 2.6e-7)
+
+    # panel letters: one per panel, same position, font and size as in the other figures
+    axes = (ax_a, ax_b, ax_c, ax_d, ax_e)
+    for ax in axes:
+        for t in list(ax.texts):
+            if t.get_text() in ("(a)", "(b)", "(c)", "(d)"):
+                t.remove()
+    for ax, tag in zip(axes, ("(a)", "(b)", "(c)", "(d)", "(e)")):
+        letter(ax, tag)
     return fig, axes, metrics
 
 
