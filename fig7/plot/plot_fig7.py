@@ -33,6 +33,7 @@ ALK = REPO / "fig3/data/alkane-ladder.json"
 WAT = REPO / "fig3/data/water-clusters.json"
 
 BLUE, ORANGE, INK = "#2a78d6", "#eb6834", "#1a1a19"
+ALKANE, WATER = "#006600", "#882299"      # (d): the family colors of the molecular dRPA figure
 plt.rcParams.update({
     "font.family": "serif", "font.serif": ["DejaVu Serif"], "mathtext.fontset": "dejavuserif",
     "font.size": 10, "axes.labelsize": 10, "legend.fontsize": 8.5,
@@ -123,11 +124,11 @@ K = 4                                           # alkane fit over the last four 
 ea, ba = np.polyfit(np.log(hN[-K:]), np.log(hw[-K:]), 1)
 ew, bw = np.polyfit(np.log(wN), np.log(ws), 1)
 xf = np.linspace(hN[-K:].min() * 0.94, hN.max() * 1.05, 50)
-ax_d.plot(xf, np.exp(ba) * xf ** ea / 3600, color=BLUE, ls="--", lw=1.1, zorder=2)
+ax_d.plot(xf, np.exp(ba) * xf ** ea / 3600, color=ALKANE, ls="--", lw=1.1, zorder=2)
 xw = np.geomspace(wN.min(), wN.max(), 50)
-ax_d.plot(xw, np.exp(bw) * xw ** ew / 3600, color=ORANGE, ls="--", lw=1.1, zorder=2)
-ax_d.plot(hN, hw / 3600, color=BLUE, marker="o", ms=3.8, lw=0, zorder=3)
-ax_d.plot(wN, ws / 3600, color=ORANGE, marker="D", ms=3.8, lw=0, zorder=4)
+ax_d.plot(xw, np.exp(bw) * xw ** ew / 3600, color=WATER, ls="--", lw=1.1, zorder=2)
+ax_d.plot(hN, hw / 3600, color=ALKANE, marker="o", ms=3.8, lw=0, zorder=3)
+ax_d.plot(wN, ws / 3600, color=WATER, marker="D", ms=3.8, lw=0, zorder=4)
 ax_d.set_xscale("log"); ax_d.set_yscale("log")
 ax_d.set_xlim(46, 138); ax_d.set_ylim(0.3, 100)
 ax_d.set_xticks([50, 75, 100, 130], ["50", "75", "100", "130"])
@@ -137,8 +138,8 @@ ax_d.set_yticks([1, 10, 100], ["1", "10", "100"])
 ax_d.yaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
 ax_d.set_xlabel("units $N$")
 ax_d.set_ylabel("dRPA wall time (h)")
-ax_d.legend(handles=[Line2D([], [], color=ORANGE, ls="--", marker="D", ms=3.8, label="water"),
-                     Line2D([], [], color=BLUE, ls="--", marker="o", ms=3.8, label="alkanes")],
+ax_d.legend(handles=[Line2D([], [], color=WATER, ls="--", marker="D", ms=3.8, label="water"),
+                     Line2D([], [], color=ALKANE, ls="--", marker="o", ms=3.8, label="alkanes")],
             loc="upper left", bbox_to_anchor=(0.0, 0.89), handlelength=1.6, labelspacing=0.2, borderaxespad=0.2)
 
 for ax, tag in ((ax_r, "(a)"), (ax_m, "(b)"), (ax_b, "(c)"), (ax_d, "(d)")):

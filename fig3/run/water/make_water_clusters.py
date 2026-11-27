@@ -2,7 +2,7 @@
 
 Molecules are made whole with the minimum image, the box is replicated 3x3x3, and the n
 waters whose O atoms are nearest the centre of the middle replica are kept.  Coordinates in
-Angstrom.  Usage: python make_water_clusters.py 75 100 150
+Angstrom.  Usage: python make_water_clusters.py 75 100 130
 """
 import sys
 import numpy as np

@@ -20,8 +20,14 @@ GP=ROOT/"data/lambda-vs-gap.json"
 ALK=ROOT/"data/alkane-ladder.json"
 WAT=ROOT/"data/water-clusters.json"
 AREF=ROOT/"data/alkane-fcdmft-reference.json"
-OURS=ALKANE="#2a78d6"
-STD=WATER="#eb6834"
+# One color per series. Orange is kept for the standard drCCD iteration alone; the five colors pass an
+# all-pairs color-vision check (worst simulated-deficiency separation 9.2, normal vision 22.2, OKLab x100).
+OURS="#2a78d6"      # BUG-dRPA in (a,b), acenes in (c)
+STD="#eb6834"       # standard drCCD, (a,b) only
+LI="#1baf7a"        # lithium clusters, (c)
+ALKANE="#006600"    # alkanes, (d,e)
+WATER="#882299"     # water clusters, (d,e)
+WIDEN_C = 1.10      # width of (c) relative to the equal-cell layout; (a) and (b) give up the difference
 INK="#1a1a19"
 
 plt.rcParams.update({
@@ -81,7 +87,7 @@ def plot_branch(axes):
     ax1.set_ylabel(r"$\lambda_{\max}$")
     ax1.grid(True, axis="y"); ax1.set_axisbelow(True)
     ax1.legend(handles=[Line2D([], [], label="standard drCCD", **std_style),
-                        Line2D([], [], label="this work", **our_style)],
+                        Line2D([], [], label="BUG-dRPA", **our_style)],
                ncols=2, loc="lower left", bbox_to_anchor=(0, 1.01),
                borderaxespad=0, handlelength=1.5, columnspacing=1.0)
     letter(ax1, "(a)")
@@ -106,7 +112,7 @@ def plot_branch(axes):
     gl, ll = gap[is_li][li], glam[is_li][li]
     nl = [n for n in (s["name"] for s in G if s["family"] == "Li")]
     nl = [nl[i] for i in li]
-    ax3.plot(gl, ll, color=STD, lw=0, marker="D", ms=5.0, zorder=5)
+    ax3.plot(gl, ll, color=LI, lw=0, marker="D", ms=5.0, zorder=5)
     # Li30 and Li50 sit close together: label Li30 below its point so the two clear
     below = {"Li30"}
     for gx, ly, nm in zip(gl, ll, nl):
@@ -120,7 +126,7 @@ def plot_branch(axes):
     ax3.legend(handles=[Line2D([], [], color=OURS, lw=0, marker="o", ms=5.0, label="acenes"),
                         Line2D([], [], color=OURS, lw=1.0, ls="--",
                                label=rf"$\propto\Delta^{{{b:.2f}}}$"),
-                        Line2D([], [], color=STD, lw=0, marker="D", ms=5.0,
+                        Line2D([], [], color=LI, lw=0, marker="D", ms=5.0,
                                label="Li clusters")],
                loc="upper right", handlelength=1.8, labelspacing=0.3)
     letter(ax3, "(b)")
@@ -315,6 +321,9 @@ def plot_scaling(axes):
             "alkane_max_relative_error":float(a_rel.max()),
             "relative_error_bound":REL_BOUND}
 
+LEGEND_GAP_PT = 9.6      # legend text to the top of (a,b); the earlier layout had 19.2 pt
+
+
 def make_figure():
     plt.rcParams.update({"mathtext.fontset": "dejavuserif"})      # math in the serif face, as in the other figures
     fig = plt.figure(figsize=(7.0, 4.3), constrained_layout=True)
@@ -334,22 +343,18 @@ def make_figure():
     ax_b.yaxis.set_minor_locator(matplotlib.ticker.FixedLocator([10.0 ** i for i in range(-8, 2) if i % 3]))
     ax_b.yaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
     ax_a.get_legend().remove()
-    fig.legend(handles=[Line2D([], [], label="standard drCCD", color=STD, lw=1.5, ls="--", marker="o",
-                               ms=4.6, mfc="white", mew=1.3),
-                        Line2D([], [], label="this work", color=OURS, lw=1.5, marker="o", ms=4.6)],
-               loc="outside upper left", ncols=2, handlelength=1.6, columnspacing=1.2, borderaxespad=0.1)
     ax_c.get_legend().remove()
     ax_c.legend(handles=[Line2D([], [], color=OURS, lw=0, marker="o", ms=5.0, label="acenes"),
-                         Line2D([], [], color=STD, lw=0, marker="D", ms=5.0, label="Li clusters"),
+                         Line2D([], [], color=LI, lw=0, marker="D", ms=5.0, label="Li clusters"),
                          Line2D([], [], color=OURS, lw=1.0, ls="--",
                                 label=rf"$\propto\Delta^{{{metrics['branch']['acene_fit_exponent']:.2f}}}$")],
-                loc="upper left", bbox_to_anchor=(0.0, 0.90), handlelength=1.6, labelspacing=0.25, borderaxespad=0.3)
-    ax_c.set_ylim(0.05, 40.0)
-    for t in ax_c.texts:                            # Li30 beside its own diamond, not under the acene line
+                loc="upper right", handlelength=1.6, labelspacing=0.25, borderaxespad=0.3)
+    ax_c.set_ylim(0.05, 10.0)
+    for t in ax_c.texts:                            # Li30 up and to the left of its diamond, clear of the acene line
         if "30" in t.get_text():
-            t.set_position((-7, -1)); t.set_ha("right"); t.set_va("top")
+            t.set_position((-2, 6)); t.set_ha("right"); t.set_va("bottom")
         elif "50" in t.get_text():
-            t.set_position((-2, 7))
+            t.set_position((4, 7))
     ax_d.legend(loc="lower right", handlelength=1.1, labelspacing=0.3)
     ax_e.set_ylim(5e-8, 2.6e-7)
 
@@ -361,7 +366,117 @@ def make_figure():
                 t.remove()
     for ax, tag in zip(axes, ("(a)", "(b)", "(c)", "(d)", "(e)")):
         letter(ax, tag)
+
+    # The layout is solved with three equal cells in the top row and then frozen. (c) is widened at the
+    # expense of (a) and (b), keeping the outer edges and the spaces between panels. The shared legend of
+    # (a,b) is centered over those two panels with its top on the top edge of (c), and (a,b) end below it.
+    fig.canvas.draw()
+    frozen = [ax.get_position() for ax in axes]
+    fig.set_layout_engine("none")
+    for ax, pos in zip(axes, frozen):
+        ax.set_position(pos)
+    pa, pb, pc = frozen[:3]
+    wc = WIDEN_C * pc.width
+    w = 0.5 * (pa.width + pb.width + pc.width - wc)
+    xb = pa.x0 + w + (pb.x0 - pa.x1)
+    xc = xb + w + (pc.x0 - pb.x1)
+    from matplotlib.transforms import Bbox
+    pa = Bbox.from_bounds(pa.x0, pa.y0, w, pa.height)
+    pb = Bbox.from_bounds(xb, pb.y0, w, pb.height)
+    pc = Bbox.from_bounds(xc, pc.y0, wc, pc.height)
+    for ax, pos in zip(axes[:3], (pa, pb, pc)):
+        ax.set_position(pos)
+    leg = fig.legend(handles=[Line2D([], [], label="standard drCCD", color=STD, lw=1.5, ls="--", marker="o",
+                                     ms=4.6, mfc="white", mew=1.3),
+                              Line2D([], [], label="BUG-dRPA", color=OURS, lw=1.5, marker="o", ms=4.6)],
+                     loc="upper center", bbox_to_anchor=(0.5 * (pa.x0 + pb.x1), pc.y1), bbox_transform=fig.transFigure,
+                     ncols=2, handlelength=1.6, columnspacing=1.2, borderaxespad=0.0, borderpad=0.0)
+    fig.canvas.draw()
+    renderer = fig.canvas.get_renderer()
+    text_bottom = min(t.get_window_extent(renderer).y0 for t in leg.get_texts())
+    top_ab = (text_bottom - LEGEND_GAP_PT * fig.dpi / 72.0) / fig.bbox.height
+    for ax, pos in ((ax_a, pa), (ax_b, pb)):
+        ax.set_position([pos.x0, pos.y0, pos.width, top_ab - pos.y0])
+    metrics["layout_check"] = check_layout(fig, axes, leg)
     return fig, axes, metrics
+
+
+def check_layout(fig, axes, shared):
+    """Stop if a legend or label leaves its panel, covers data, or the shared legend is off its marks."""
+    fig.canvas.draw()
+    r = fig.canvas.get_renderer()
+    pt = 72.0 / fig.dpi
+    ax_a, ax_b, ax_c, ax_d, ax_e = axes
+    box = {ax: ax.get_window_extent() for ax in axes}
+
+    def inside(inner, outer, tol=0.5):
+        return (inner.x0 >= outer.x0 - tol and inner.x1 <= outer.x1 + tol
+                and inner.y0 >= outer.y0 - tol and inner.y1 <= outer.y1 + tol)
+
+    def data_points(ax):
+        pts = []
+        for line in ax.lines:
+            xy = line.get_xydata()
+            if len(xy) and line.get_transform() == ax.transData:
+                # dense samples along straight segments, so a line crossing a legend is caught too
+                seg = [xy[:1]] + [np.linspace(p, q, 40)[1:] for p, q in zip(xy[:-1], xy[1:])]
+                pts.append(ax.transData.transform(np.concatenate(seg)) if ax.get_xscale() == "linear"
+                           and ax.get_yscale() == "linear" else _log_samples(ax, xy))
+        for coll in ax.collections:
+            pts.append(ax.transData.transform(coll.get_offsets()))
+        return np.concatenate(pts)
+
+    for ax, tag in zip(axes, "abcde"):
+        texts = [t for t in ax.texts if t.get_text()]
+        for t in texts:
+            assert inside(t.get_window_extent(r), box[ax]), (tag, t.get_text(), "label leaves its panel")
+        p = data_points(ax)
+        m = 2.5 / pt                                  # marker radius
+        for t in texts:
+            e = t.get_window_extent(r)
+            hit = (p[:, 0] > e.x0 - m) & (p[:, 0] < e.x1 + m) & (p[:, 1] > e.y0 - m) & (p[:, 1] < e.y1 + m)
+            assert not hit.any(), (tag, t.get_text(), "label covers data")
+        leg = ax.get_legend()
+        if leg is None:
+            continue
+        lb = leg.get_window_extent(r)
+        assert inside(lb, box[ax]), (tag, "legend leaves its panel")
+        hit = (p[:, 0] > lb.x0) & (p[:, 0] < lb.x1) & (p[:, 1] > lb.y0) & (p[:, 1] < lb.y1)
+        assert not hit.any(), (tag, "legend covers data", int(hit.sum()))
+        for t in texts:
+            assert not lb.overlaps(t.get_window_extent(r)), (tag, t.get_text(), "legend covers a label")
+    # labels of (c) clear each other and the markers of the other points
+    lab = [t.get_window_extent(r) for t in ax_c.texts]
+    for i in range(len(lab)):
+        for j in range(i):
+            assert not lab[i].overlaps(lab[j]), ("c", ax_c.texts[i].get_text(), ax_c.texts[j].get_text())
+    # the legend of (c) stays above the lambda_max = 1 line
+    assert ax_c.get_legend().get_window_extent(r).y0 > ax_c.transData.transform((1e-2, 1.0))[1] + 1.0
+
+    sb = shared.get_window_extent(r)
+    assert inside(sb, fig.bbox), "shared legend leaves the figure"
+    centre_off = (0.5 * (sb.x0 + sb.x1) - 0.5 * (box[ax_a].x0 + box[ax_b].x1)) * pt
+    top_off = (sb.y1 - box[ax_c].y1) * pt
+    gap = (min(t.get_window_extent(r).y0 for t in shared.get_texts()) - box[ax_a].y1) * pt
+    assert abs(centre_off) < 0.5 and abs(top_off) < 0.5 and abs(gap - LEGEND_GAP_PT) < 0.3, (centre_off, top_off, gap)
+    assert abs(box[ax_a].y1 - box[ax_b].y1) < 0.1 and abs(box[ax_a].y0 - box[ax_c].y0) < 0.1
+    assert abs(box[ax_a].x0 - box[ax_d].x0) * pt < 0.5 and abs(box[ax_c].x1 - box[ax_e].x1) * pt < 0.5
+    return {"legend_gap_pt": round(float(gap), 2), "legend_centre_offset_pt": round(float(centre_off), 2),
+            "legend_top_minus_c_top_pt": round(float(top_off), 2),
+            "panel_width_pt": {t: round(float(box[ax].width * pt), 1) for ax, t in zip(axes, "abcde")},
+            "panel_height_pt": {t: round(float(box[ax].height * pt), 1) for ax, t in zip(axes, "abcde")}}
+
+
+def _log_samples(ax, xy):
+    """Display coordinates of samples along the segments of a line on log or mixed axes."""
+    fx = np.log10 if ax.get_xscale() == "log" else (lambda v: v)
+    fy = np.log10 if ax.get_yscale() == "log" else (lambda v: v)
+    gx = (lambda v: 10.0 ** v) if ax.get_xscale() == "log" else (lambda v: v)
+    gy = (lambda v: 10.0 ** v) if ax.get_yscale() == "log" else (lambda v: v)
+    u = np.column_stack([fx(xy[:, 0]), fy(xy[:, 1])])
+    seg = [u[:1]] + [np.linspace(p, q, 40)[1:] for p, q in zip(u[:-1], u[1:])]
+    u = np.concatenate(seg)
+    return ax.transData.transform(np.column_stack([gx(u[:, 0]), gy(u[:, 1])]))
 
 
 def main():
