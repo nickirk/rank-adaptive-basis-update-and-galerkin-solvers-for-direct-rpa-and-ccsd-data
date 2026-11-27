@@ -202,9 +202,9 @@ ax_c.yaxis.set_minor_locator(matplotlib.ticker.FixedLocator([10.0 ** k for k in 
 ax_c.yaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
 ax_c.axhline(CHEM_ACC_MEV, color=INK, lw=0.9, ls=":", zorder=1)
 ax_c.text(7e-5, CHEM_ACC_MEV * 2.2, "1 kcal/mol", ha="right", va="bottom", fontsize=8, color=INK)
-# the two line families are labelled on the plot: dashed = CO/Cu total, solid = E_int
-ax_c.text(0.0028, 4e3, "CO/Cu total", ha="left", va="bottom", fontsize=8.5, color=INK)
-ax_c.text(0.0026, 0.02, r"$E_{\rm int}$", ha="left", va="center", fontsize=9, color=INK)
+# the two line families are labelled on the plot: dashed = E_c^{CO/Cu}, solid = E_int^corr
+ax_c.text(0.0028, 4e3, r"$E_c^{\rm CO/Cu}$", ha="left", va="bottom", fontsize=9, color=INK)
+ax_c.text(0.0026, 0.02, r"$E_{\rm int}^{\rm corr}$", ha="left", va="center", fontsize=9, color=INK)
 ax_c.set_xlabel(r"threshold $\tau$")
 ax_c.set_ylabel("|error| (meV)")
 ax_c.grid(True, which="major"); ax_c.set_axisbelow(True)
@@ -217,7 +217,7 @@ for rule, color, ls, mk in (("relative", SHADE["3x3"], "-", "o"), ("absolute", G
     t, e, r = eint_err("3x3", rule)
     ax_d.semilogy(100 * r / NLIVE_D, np.abs(e), color=color, ls=ls, marker=mk, ms=4, lw=1.3, label=rule)
 ax_d.set_xlabel(r"rank (% of pair dimension)")
-ax_d.set_ylabel(r"|error in $E_{\rm int}$| (meV)")
+ax_d.set_ylabel(r"|error in $E_{\rm int}^{\rm corr}$| (meV)")
 ax_d.set_xlim(0, None)
 ax_d.set_ylim(None, 3e4)
 ax_d.grid(True, which="major"); ax_d.set_axisbelow(True)
@@ -227,7 +227,7 @@ letter(ax_d, "(d)")
 # ---- (e) interaction energy against slab size ---------------------------
 xi = np.arange(len(SIZES))
 ref = np.array([ref_eint(s) for s in SIZES])
-ax_e.plot(xi, ref / 1000, color=INK, marker="s", ms=5, lw=1.2, zorder=2, label="exact")
+ax_e.plot(xi, ref / 1000, color=INK, marker="s", ms=5, lw=1.2, zorder=2, label="reference")
 for tau, mk in ((0.003, "o"),):
     pts = [(i, ref_eint(s) + eint_err(s, "relative")[1][list(eint_err(s, "relative")[0]).index(tau)])
            for i, s in enumerate(SIZES) if tau in list(eint_err(s, "relative")[0])]
@@ -241,6 +241,15 @@ ax_e.grid(True); ax_e.set_axisbelow(True)
 ax_e.legend(loc="lower right")
 letter(ax_e, "(e)")
 
+
+# ---- every on-plot label and legend of (c), (d), (e) stays inside its panel ----
+fig.canvas.draw()
+for _ax in (ax_c, ax_d, ax_e):
+    _box = _ax.get_window_extent()
+    for _art in list(_ax.texts) + [_ax.get_legend()]:
+        _b = _art.get_window_extent()
+        assert (_b.x0 >= _box.x0 and _b.x1 <= _box.x1 and _b.y0 >= _box.y0 and _b.y1 <= _box.y1), \
+            ("label leaves its panel", getattr(_art, "get_text", lambda: "legend")())
 
 # ---- (b) onto the right spine of (e) --------------------------------------
 # Shift (b) and its twin so the right-axis label ends exactly at RIGHT.
