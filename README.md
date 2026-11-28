@@ -86,5 +86,6 @@ Supplementary Material.
 | (d) BUG-dRPA wall time on one H200 | `fig3/data/alkane-ladder.json` (`host_backed`), `fig3/data/water-clusters.json` (`h200_host_backed_timing`) | `fig3/run/alkanes/`, `fig3/run/water/` (see Fig. 3) |
 
 In (a), the time of one iteration at the final rank is the mean over the iterations run entirely at the final rank.
-In (b), each value is the peak resident set of the process. The canonical values at 25 and 30 waters are from runs
-with a 330 GB memory limit; the canonical 35-water run exceeded its 480 GB allocation.
+In (b), each value is the peak resident set of the process in decimal GB (the records hold GiB). The canonical values
+at 25 and 30 waters are from runs with a 330 GB memory limit; the canonical 35-water run exceeded its job limit (a
+scheduler request of 480G, which is 480 GiB or 515 GB).
