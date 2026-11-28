@@ -70,6 +70,7 @@ Hohenstein and Martínez (cited in the paper). Panel (a) is the retained rank an
 | `benzene-dimer-unprojected-t.json` (conventional and projected (T)) | `run/bug/unproj_t.py` + `unproj_t.sbatch`; `proj_t_matched.sbatch`, `proj_t_list.sbatch` (run `t_from_amps.py`) |
 | canonical DF-CCSD(T) references | `run/reference/pyscf_ccsd_t_ref.py` + `pyscf_ref.sbatch` |
 | `timing-matched-stop.json` (CPU time, plotted in Fig. 7(c)) | `run/cpu-timing/`: BUG `bug_loose_ie.sbatch`; canonical `canon_ccsd_tblis.sbatch` (aDZ, aTZ), `canon_ccsd_stage.sbatch` + `canon_ccsd_mono.sbatch` (aQZ); `tstamp.py`, `collect_cpu_timing.py`, `matched_stop_tables.py` (pytc d5a8bab) |
+| `timing-projected-t-cpu.json` (CPU wall time of projected against canonical (T), PD dimer; Supplementary Table S5) | `run/cpu-timing/`: projected `t_cpu.sbatch` (runs `t_from_amps.py`, pytc adf0f56); canonical `canon_t_cpu.sbatch` (aTZ), `canon_t_stage.sbatch` (aQZ, from the amplitudes saved by `canon_ccsd_stage.sbatch`) |
 
 Geometries `data/pd.xyz`, `data/tshaped.xyz` are the S22 structures in `run/s22_benzene_dimers.json`.
 

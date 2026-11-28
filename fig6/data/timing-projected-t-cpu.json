@@ -1,0 +1,86 @@
+{
+ "description": "Wall time of the (T) step, canonical against projected BUG-(T), parallel-displaced benzene dimer (S22 #11), dimer only, C 1s frozen, counterpoise dimer basis. Supplementary Table S5. Every job: one Grace pi_zhu node with two 24-core Intel Xeon Gold 6442Y processors (48 cores, no SMT), 48 threads, 480 GB job memory; the jobs ran on different nodes of this type; each calculation was run once. Canonical: PySCF 2.11.0 DF-RCCSD(T), max_memory 440000 MB, temporary files on node-local /tmp (run/reference/pyscf_ccsd_t_ref.py; cards canon_t_cpu.sbatch, canon_t_stage.sbatch). Projected: t_from_amps.py with blocked_t.py or streamed_t.py, JAX 0.8.1 on CPU in float64, from saved BUG-CCSD amplitudes (pytc adf0f56; card t_cpu.sbatch); wall_t_s is the receipt field wall_t_aug_s['0'], the timer around the projected (T) call, including its integral intermediates. Both times exclude SCF and CCSD. The two aug-cc-pVQZ rows share one canonical calculation. Energies in Eh, times in seconds. slurm_maxrss_kib is the scheduler's MaxRSS of the batch step, which counts cached file pages; process_peak_rss_gib is getrusage of the canonical process. Neither code was configured to minimise memory.",
+ "rows": [
+  {
+   "basis": "aug-cc-pVTZ",
+   "nocc_active": 30,
+   "nvir": 786,
+   "tau": 0.001,
+   "rank": 1800,
+   "projected": {
+    "job": "Grace 61513146",
+    "node": "r818u15n01",
+    "wall_t_s": 22501.985684921965,
+    "e_t": -0.10576183551498602,
+    "kernel": "blocked_t (in memory)",
+    "slurm_maxrss_kib": 304614416
+   },
+   "canonical": {
+    "job": "Grace 61513147",
+    "node": "r818u09n02",
+    "wall_t_s": 30884.524805974215,
+    "e_t": -0.10961716955123404,
+    "process_peak_rss_gib": 355.2149772644043,
+    "slurm_maxrss_kib": 476749472,
+    "note": "CCSD and (T) in one process; wall_t_s is the ccsd_t() call"
+   },
+   "ratio_canonical_over_projected": 1.3725244179969942,
+   "e_t_projected_over_canonical": 0.9648291043088275,
+   "nocc_nvir3_over_rank3": 2.4978788888888888
+  },
+  {
+   "basis": "aug-cc-pVQZ",
+   "nocc_active": 30,
+   "nvir": 1470,
+   "tau": 0.003,
+   "rank": 1456,
+   "projected": {
+    "job": "Grace 61530364",
+    "node": "r818u03n02",
+    "wall_t_s": 22149.295845725574,
+    "e_t": -0.10533638569830173,
+    "kernel": "blocked_t (in memory)",
+    "slurm_maxrss_kib": 211767016
+   },
+   "canonical": {
+    "job": "Grace 61559336",
+    "node": "r818u03n04",
+    "wall_t_s": 360819.63581948355,
+    "e_t": -0.11567436028391129,
+    "process_peak_rss_gib": 339.4860382080078,
+    "slurm_maxrss_kib": 498981156,
+    "note": "(T) from saved canonical CCSD amplitudes (--stage t); wall_t_s is the ccsd_t() call, including its integral transformation"
+   },
+   "ratio_canonical_over_projected": 16.290343419161808,
+   "e_t_projected_over_canonical": 0.910628642680746,
+   "nocc_nvir3_over_rank3": 30.873732291192535
+  },
+  {
+   "basis": "aug-cc-pVQZ",
+   "nocc_active": 30,
+   "nvir": 1470,
+   "tau": 0.001,
+   "rank": 2325,
+   "projected": {
+    "job": "Grace 61613748",
+    "node": "r818u23n02",
+    "wall_t_s": 89351.33597930893,
+    "e_t": -0.10915917867310276,
+    "kernel": "streamed_t (r^3 cores built in slabs, energy contraction in memory)",
+    "slurm_maxrss_kib": 502024068
+   },
+   "canonical": {
+    "job": "Grace 61559336",
+    "node": "r818u03n04",
+    "wall_t_s": 360819.63581948355,
+    "e_t": -0.11567436028391129,
+    "process_peak_rss_gib": 339.4860382080078,
+    "slurm_maxrss_kib": 498981156,
+    "note": "(T) from saved canonical CCSD amplitudes (--stage t); wall_t_s is the ccsd_t() call, including its integral transformation"
+   },
+   "ratio_canonical_over_projected": 4.038211984911322,
+   "e_t_projected_over_canonical": 0.9436765278423183,
+   "nocc_nvir3_over_rank3": 7.582359773085831
+  }
+ ]
+}
